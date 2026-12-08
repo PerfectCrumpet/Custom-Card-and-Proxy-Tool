@@ -1,4 +1,4 @@
-# Card Designer
+# Custom Card and Proxy Tool
 
 A single-page card designer (no build step, no dependencies). Everything lives in `index.html`; decks, fonts and settings are stored in the visitor's own browser.
 
