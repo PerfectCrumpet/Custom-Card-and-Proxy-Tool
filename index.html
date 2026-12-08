@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Custom Card and Proxy Tool</title>
+<meta name="author" content="PerfectCrumpet">
+<!-- Custom Card and Proxy Tool - created by PerfectCrumpet -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{--bg:#f4f1ea;--panel:#fff;--ink:#23201b;--mute:#6e665a;--line:#d9d2c3;--accent:#8a3b1f;--accent-ink:#fff;
@@ -32,6 +34,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;width:100%;padding:12px;font-size:18px}
 .preview{position:sticky;top:16px}
 canvas{width:100%;height:auto;border-radius:4.5%;box-shadow:0 8px 28px rgba(0,0,0,.35);display:block;touch-action:none;cursor:grab}
+.credit{text-align:center;color:var(--mute);font-size:13px;letter-spacing:.04em;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.menu .credit{padding:16px 0 0}
 .hint{font-size:14px;color:var(--mute);margin:10px 0 12px;text-align:center}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;margin:6px 0 0;color:var(--mute);cursor:pointer}.chk input{width:auto;margin:0;accent-color:var(--accent)}
 input:disabled{opacity:.45}
@@ -213,6 +217,11 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
 </style>
 </head>
 <body>
+<div class="dldlg" id="advWarn" hidden role="alertdialog" aria-modal="true" aria-labelledby="awTitle"><div class="dlbox">
+ <h2 id="awTitle" style="margin:0 0 10px;font-size:22px">Advanced editor on mobile</h2>
+ <p style="margin:0 0 16px;line-height:1.45">The advanced editor was not designed to be used on mobile. It works best on a computer or a large tablet, and some controls may be small or awkward to use on a phone.</p>
+ <div class="dlbtns"><button type="button" class="btn" id="awCancel">Go back</button><button type="button" class="btn main" id="awGo" style="width:auto;padding:10px 18px">Open anyway</button></div>
+</div></div>
 <div class="dldlg" id="dlDlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlTitle"><div class="dlbox">
  <h2 id="dlTitle">Download</h2>
  <fieldset><legend>Format</legend>
@@ -263,6 +272,7 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
    <div class="row" style="margin-top:16px;gap:8px"><button type="button" class="btn" id="mBackup" style="flex:1">Back up all decks</button><button type="button" class="btn" id="mRestore" style="flex:1">Restore from a backup</button></div><input type="file" id="restFile" class="sr" accept=".json,application/json">
    <div id="bkMsg" role="status" style="font-size:14px;color:var(--mute);margin-top:6px;min-height:18px">Decks are saved in this browser only. Back them up now and then.</div>
    <button type="button" class="btn" id="mClose" hidden style="width:100%;margin-top:14px">Back to editor</button>
+   <div class="credit">Created by PerfectCrumpet</div>
   </div>
   <div id="menuImport" hidden>
    <label for="impList">Paste a deck list <small>(any site’s text export, MTG Arena, MTGO or CSV)</small></label>
@@ -421,6 +431,7 @@ Whenever Ember Warden attacks, it deals 1 damage to each opponent.
 </div>
 </div>
 
+<footer class="credit">Custom Card and Proxy Tool · Created by PerfectCrumpet</footer>
 <script>
 const W=630,H=880;let S=2;
 const TYPES={
@@ -2612,7 +2623,13 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();(k==='y'||e.shiftKey)?advRedo():advUndo();
 });
 ['advUndo','mainUndo'].forEach(id=>$(id).onclick=advUndo);['advRedo','mainRedo'].forEach(id=>$(id).onclick=advRedo);
-$('advBtn').onclick=openAdv;$('advDone').onclick=closeAdv;
+function isMobile(){try{return (matchMedia('(pointer: coarse)').matches&&innerWidth<=900)||innerWidth<=600}catch(e){return innerWidth<=600}}
+function closeWarn(){$('advWarn').hidden=true;appEl.inert=false;$('advBtn').focus()}
+$('advBtn').onclick=()=>{if(!isMobile()){openAdv();return}$('advWarn').hidden=false;appEl.inert=true;$('awGo').focus()};
+$('awCancel').onclick=closeWarn;
+$('awGo').onclick=()=>{$('advWarn').hidden=true;appEl.inert=false;openAdv()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('advWarn').hidden){e.preventDefault();closeWarn()}});
+$('advDone').onclick=closeAdv;
 $('advReset').onclick=()=>{if(!confirm('Remove every advanced adjustment from this card?'))return;adv=newAdv();sel={t:'g',i:0};listKey='';draw();buildProps()};
 window.addEventListener('resize',()=>{if(advOpen)placeOverlay()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&advOpen&&!e.defaultPrevented){const t=e.target;if(!(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))closeAdv()}});
