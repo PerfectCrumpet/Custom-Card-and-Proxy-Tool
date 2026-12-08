@@ -5,12 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Custom Card and Proxy Tool</title>
 <meta name="author" content="PerfectCrumpet">
+<script>try{var __t=JSON.parse(localStorage.getItem("cd-settings")||"{}").theme;if(__t==="dark"||__t==="light")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <!-- Custom Card and Proxy Tool - created by PerfectCrumpet -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{--bg:#f4f1ea;--panel:#fff;--ink:#23201b;--mute:#6e665a;--line:#d9d2c3;--accent:#8a3b1f;--accent-ink:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--panel:#221f18;--ink:#eee8da;--mute:#a39a89;--line:#3a352a;--accent:#d9814f;--accent-ink:#1a120c}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--panel:#221f18;--ink:#eee8da;--mute:#a39a89;--line:#3a352a;--accent:#d9814f;--accent-ink:#1a120c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150f;--panel:#221f18;--ink:#eee8da;--mute:#a39a89;--line:#3a352a;--accent:#d9814f;--accent-ink:#1a120c;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.themeopt{display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:10px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.themeopt:has(input:checked){border-color:var(--accent)}
+.themeopt input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.themeopt strong{display:block}
+.themeopt span{display:block;font-size:14px;color:var(--mute)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:18px}
 .app{max-width:1260px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:28px;align-items:start}
@@ -58,6 +66,19 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
 .menu{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 .menubox{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
 .menubox h1{font-size:28px}
+@media (pointer:coarse),(max-width:700px){
+ .btn,.bigbtn{min-height:46px}
+ label.chk,.chk{padding:9px 4px;min-height:42px}
+ .chk input,input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none}
+ input[type=range]{height:34px}
+ .phyrow button{min-height:40px;min-width:50px}
+ .sympal summary{padding:10px 0}
+ .chip{min-height:44px}
+ input[type=text],input[type=number],select{min-height:44px}
+ #typePanel .chk{margin:0 14px 0 0!important;padding:8px 2px}
+}
+@media (max-width:420px){h1{font-size:21px}.menubox{padding:22px 18px}.menubox h1{font-size:24px}}
+@media (min-width:1500px){h1{font-size:28px}.sub{font-size:16px}}
 .bigbtn{display:block;width:100%;text-align:left;padding:18px 20px;margin-top:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
 .bigbtn:hover,.bigbtn:focus-visible{border-color:var(--accent)}
 .bigbtn strong{display:block;font-family:Cinzel,Georgia,serif;font-size:20px;margin-bottom:4px}
@@ -262,17 +283,36 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
  <div class="menubox">
   <h1 id="menuTitle">Custom Card and Proxy Tool</h1>
-  <p class="sub">What would you like to make?</p>
+  <p class="sub" id="menuSub">What would you like to make?</p>
   <div id="menuMain">
    <button type="button" class="bigbtn" id="mNew"><strong>New Card</strong><span>Design a single card and download it as a JPEG.</span></button>
    <button type="button" class="bigbtn" id="mDeck"><strong>New Deck</strong><span>Name a deck, then build it one card at a time.</span></button>
    <button type="button" class="bigbtn" id="mImport"><strong>Import a Deck</strong><span>Paste a deck list or load an export file.</span></button>
    <button type="button" class="bigbtn" id="mResume" hidden><strong id="mResumeT">Resume deck</strong><span>Go back to the deck you were building.</span></button>
    <div id="savedWrap" hidden><div style="margin:20px 0 4px;color:var(--mute);font-size:15px;letter-spacing:.06em;text-transform:uppercase">Saved decks</div><div id="savedList"></div><div id="savedNote" role="status" style="font-size:15px;color:var(--mute);margin-top:8px;min-height:20px"></div></div>
-   <div class="row" style="margin-top:16px;gap:8px"><button type="button" class="btn" id="mBackup" style="flex:1">Back up all decks</button><button type="button" class="btn" id="mRestore" style="flex:1">Restore from a backup</button></div><input type="file" id="restFile" class="sr" accept=".json,application/json">
+   <button type="button" class="btn" id="mSettings" style="width:100%;margin-top:16px">Settings</button>
+   <div class="row" style="margin-top:8px;gap:8px"><button type="button" class="btn" id="mBackup" style="flex:1">Back up all decks</button><button type="button" class="btn" id="mRestore" style="flex:1">Restore from a backup</button></div><input type="file" id="restFile" class="sr" accept=".json,application/json">
    <div id="bkMsg" role="status" style="font-size:14px;color:var(--mute);margin-top:6px;min-height:18px">Decks are saved in this browser only. Back them up now and then.</div>
    <button type="button" class="btn" id="mClose" hidden style="width:100%;margin-top:14px">Back to editor</button>
    <div class="credit">Created by PerfectCrumpet</div>
+  </div>
+  <div id="menuSettings" hidden>
+   <h2 style="margin:0 0 4px;font-size:22px">Settings</h2>
+   <div style="margin:16px 0 0;color:var(--mute);font-size:15px;letter-spacing:.06em;text-transform:uppercase">Theme</div>
+   <label class="themeopt"><input type="radio" name="theme" value="auto"><div><strong>Match my device</strong><span>Uses your phone or computer’s light or dark setting.</span></div></label>
+   <label class="themeopt"><input type="radio" name="theme" value="light"><div><strong>Light</strong><span>Always use the light theme.</span></div></label>
+   <label class="themeopt"><input type="radio" name="theme" value="dark"><div><strong>Dark</strong><span>Always use the dark theme.</span></div></label>
+   <div style="margin:22px 0 0;color:var(--mute);font-size:15px;letter-spacing:.06em;text-transform:uppercase">Saving</div>
+   <label class="themeopt"><input type="checkbox" id="setAuto"><div><strong>Auto-save decks</strong><span>Save a deck in this browser as soon as you change it. Turn off to save only when you press Save deck.</span></div></label>
+   <div style="margin:22px 0 0;color:var(--mute);font-size:15px;letter-spacing:.06em;text-transform:uppercase">Scryfall</div>
+   <label for="setPrint" style="margin-top:12px">Printing to use when a deck list does not name one</label>
+   <select id="setPrint"><option value="default">Scryfall’s default</option><option value="newest">Newest printing</option><option value="oldest">Oldest printing</option><option value="cheapest">Cheapest printing</option></select>
+   <label class="themeopt"><input type="checkbox" id="setLang"><div><strong>Include non-English printings</strong><span>Allow other languages when choosing artwork and printings.</span></div></label>
+   <div style="margin:22px 0 0;color:var(--mute);font-size:15px;letter-spacing:.06em;text-transform:uppercase">Storage</div>
+   <div id="stInfo" style="margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink)">Checking…</div>
+   <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="stTpl" style="flex:1 1 45%">Clear templates</button><button type="button" class="btn" id="stFont" style="flex:1 1 45%">Clear imported fonts</button><button type="button" class="btn" id="stCache" style="flex:1 1 45%">Clear offline app cache</button><button type="button" class="btn" id="stDecks" style="flex:1 1 45%">Delete all saved decks</button></div>
+   <div id="stMsg" role="status" style="font-size:14px;color:var(--mute);margin-top:6px;min-height:18px"></div>
+   <div class="row" style="margin-top:16px"><button type="button" class="btn main" id="sBack" style="width:100%">Back</button></div>
   </div>
   <div id="menuImport" hidden>
    <label for="impList">Paste a deck list <small>(any site’s text export, MTG Arena, MTGO or CSV)</small></label>
@@ -300,7 +340,7 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
 <div class="app">
 <div>
   <div class="top"><div><h1>Custom Card and Proxy Tool</h1>
-  <p class="sub">Design the front of a fantasy trading card and download it as a JPEG.</p></div><button type="button" class="btn" id="menuBtn">Menu</button></div>
+  <p class="sub" id="pageSub">Design the front of a fantasy trading card and download it as a JPEG.</p></div><button type="button" class="btn" id="menuBtn">Menu</button></div>
 
   <div class="panel" id="typePanel"><h2>Card type</h2><div class="types" id="types"></div>
     <label class="chk" style="margin-top:14px"><input type="checkbox" id="multi"> Multicolour card</label>
@@ -395,7 +435,7 @@ Whenever Ember Warden attacks, it deals 1 damage to each opponent.
     <label for="artMode" style="margin-top:0">Art style</label><select id="artMode"><option value="normal">Standard</option><option value="extended">Extended art</option><option value="fullart">Full Art</option><option value="full">Full Art Alternative</option><option value="future">Futureshifted</option></select>
     <div id="prWrap" hidden style="margin-top:12px"><label for="prSel" style="margin-top:0">Artwork from another set</label><select id="prSel"></select><div id="prMsg" role="status" style="font-size:14px;color:var(--mute);margin-top:6px;min-height:18px"></div></div>
     <div style="height:12px"></div>
-    <label class="drop" id="drop" for="file" tabindex="0" style="display:block">Tap here, or drop an image, to upload artwork</label>
+    <label class="drop" id="drop" for="file" tabindex="0" style="display:block"><span class="tapw">Tap</span> here, or drop an image, to upload artwork</label>
     <input type="file" id="file" accept="image/*" class="sr">
     <label class="drop" id="drop2" for="file2" tabindex="0" hidden style="display:block;margin-top:8px"></label><input type="file" id="file2" accept="image/*" class="sr">
     <div id="upMsg" class="hint" style="color:#c0392b;margin:6px 0 0;text-align:left" role="status"></div>
@@ -458,6 +498,7 @@ let ltype='Land',stype='';
 const defCost={White:'2W',Blue:'2U',Black:'2B',Red:'2R',Green:'2G',Colorless:'3',Artifact:'3',Land:''};let lastDef='2W';
 function syncOpts(){if((type===TRKN||type===TKN||type===PLN)&&$('pxOn').checked)setProxy(false);$('pxLbl').hidden=type===TRKN||type===TKN||type===PLN||fuse||$('futOn').checked;$('pt').disabled=!$('ptOn').checked;$('cost').disabled=type==='Land'||type===TKN;$('cost').parentElement.hidden=type===TKN||type===PLN;$('tkOpts').hidden=type!==TKN;$('plOpts').hidden=type!==PLN;$('plChaosW').hidden=$('plKind').value==='h';const em=tkEmb()||type===PLN;$('pt').parentElement.hidden=em;$('tkColW').hidden=em;$('tkLegW').hidden=em}
 const $=id=>document.getElementById(id);
+const TAPW=(()=>{try{return matchMedia('(pointer: coarse)').matches?'Tap':'Click'}catch(e){return 'Tap'}})();document.querySelectorAll('.tapw').forEach(e=>e.textContent=TAPW);
 const cv=$('c');let ctx=cv.getContext('2d');
 const ARTS={meld:{x:56,y:102,w:1148,h:420},battle:{x:56,y:102,w:492,h:440},normal:{x:56,y:100,w:518,h:380},extended:{x:22,y:92,w:W-44,h:H-22-92},full:{x:22,y:22,w:W-44,h:H-44},fullart:{x:30,y:30,w:W-60,h:H-60}};
 let ART=ARTS.normal,artMode='normal';
@@ -763,7 +804,7 @@ function load(f,other){
    const M=2600,m=Math.max(i.naturalWidth,i.naturalHeight);let src=i;
    if(m>M){const k=M/m,c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);src=c}
    if(other&&fuse){const q=faces[face==='front'?'back':'front'];if(q){q.img=src;q.userImg=true;q.ox=q.oy=0;q.zoom=1}fuseDropText();draw();return}
-   img=src;userImg=true;ox=oy=0;zoom=1;$('zoom').value=1;drop.textContent='Image loaded \u2014 tap or drop another to replace it';fuseDropText();draw()};
+   img=src;userImg=true;ox=oy=0;zoom=1;$('zoom').value=1;drop.textContent='Image loaded \u2014 '+TAPW.toLowerCase()+' or drop another to replace it';fuseDropText();draw()};
   i.onerror=()=>{um.textContent='That image couldn\u2019t be opened. Try a JPEG or PNG.'};
   i.src=r.result};
  r.readAsDataURL(f);
@@ -773,8 +814,8 @@ file.onchange=()=>{load(file.files[0]);file.value=''};
 function fuseDropText(){
  const d2=$('drop2');d2.hidden=!fuse;if(!fuse)return;
  const mine=face==='front'?'left':'right',oth=face==='front'?'right':'left',q=faces[face==='front'?'back':'front'];
- drop.textContent=(userImg?'Replace the ':'Upload the ')+mine+' half artwork \u2014 tap here or drop an image';
- d2.textContent=(q&&q.userImg?'Replace the ':'Upload the ')+oth+' half artwork \u2014 tap here or drop an image';
+ drop.textContent=(userImg?'Replace the ':'Upload the ')+mine+' half artwork \u2014 '+TAPW.toLowerCase()+' here or drop an image';
+ d2.textContent=(q&&q.userImg?'Replace the ':'Upload the ')+oth+' half artwork \u2014 '+TAPW.toLowerCase()+' here or drop an image';
 }
 $('file2').onchange=()=>{load($('file2').files[0],true);$('file2').value=''};
 $('drop2').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file2').click()}};
@@ -1093,7 +1134,7 @@ function restore(s){
  $('artMode').value=artMode;$('futOn').checked=FUTM();$('zoom').value=zoom;
  [...tb.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===type));
  mo.hidden=!s.multi;mcSync();
- drop.textContent=userImg?'Image loaded \u2014 drop another to replace it':'Tap here, or drop an image, to upload artwork';
+ drop.textContent=userImg?'Image loaded \u2014 drop another to replace it':TAPW+' here, or drop an image, to upload artwork';
  syncOpts();mcHint();syncMulti();syncPW();syncBattle();syncPrints();syncAd();
 }
 function syncBattle(){
@@ -1174,7 +1215,7 @@ function drawBattle(){
 const deck={name:'',cards:[]},menu=$('menu'),appEl=document.querySelector('.app');
 let deckMode=false;
 function showStep(n){
- $('menuMain').hidden=n!=='main';$('menuName').hidden=n!=='name';$('menuImport').hidden=n!=='import';$('menuImpName').hidden=n!=='impname';
+ $('menuMain').hidden=n!=='main';$('menuSub').hidden=n!=='main';$('menuSettings').hidden=n!=='settings';$('menuName').hidden=n!=='name';$('menuImport').hidden=n!=='import';$('menuImpName').hidden=n!=='impname';
  if(n==='name'){$('deckIn').value='';$('deckErr').textContent='';$('replNote').hidden=!deck.cards.length;$('replNote').textContent=deck.saved?'Your current deck stays in Saved decks. Starting a new deck replaces the one on screen.':'This will replace the deck you were building, which has not been saved.';setTimeout(()=>$('deckIn').focus(),0)}
 }
 function openMenu(fromEditor){
@@ -1228,7 +1269,7 @@ function editCard(i){
  $('msg').textContent='Editing “'+c.name+'”. Press “Update card in deck” to save your changes.';
  if(window.matchMedia('(max-width:820px)').matches)window.scrollTo({top:0,behavior:'smooth'});
 }
-function applyMode(){appEl.classList.toggle('deckmode',deckMode);$('addDeck').hidden=!deckMode;$('addSingle').hidden=deckMode;$('deckPanel').hidden=!deckMode;renderDeck()}
+function applyMode(){appEl.classList.toggle('deckmode',deckMode);$('pageSub').textContent=deckMode?'Design a card, press \u201cAdd to deck\u201d, and repeat. Download the finished deck as JPEGs or a print-ready PDF.':'Design the front of a fantasy trading card and download it as a JPEG.';$('addDeck').hidden=!deckMode;$('addSingle').hidden=deckMode;$('deckPanel').hidden=!deckMode;renderDeck()}
 function thumb(){
  draw();lastLand=isBV()||(fuse&&cv.width>cv.height)||type===PLN;const w=lastLand?460:320,h=Math.round(w*cv.height/cv.width),t=document.createElement('canvas');
  t.width=w;t.height=h;const c=t.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',.88);
@@ -1408,8 +1449,8 @@ async function saveDeckNow(){
 }
 function touchDeck(){
  deck.dirty=true;
- if(deck.saved){setStatus('Saving changes\u2026');clearTimeout(saveTimer);saveTimer=setTimeout(saveDeckNow,700)}
- else setStatus('Not saved yet')
+ if(setLoad().auto!==false&&deck.name){setStatus('Saving changes\u2026');clearTimeout(saveTimer);saveTimer=setTimeout(saveDeckNow,700)}
+ else setStatus(deck.saved?'Unsaved changes':'Not saved yet')
 }
 $('saveDeck').onclick=saveDeckNow;
 // ---- Deck view ----
@@ -1511,6 +1552,31 @@ $('nGo').onclick=createDeck;
 $('deckIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();createDeck()}});
 $('menuBtn').onclick=()=>openMenu(true);
 $('addDeck').onclick=()=>addToDeck(false);
+// ---- settings ----
+function setLoad(){try{return JSON.parse(localStorage.getItem('cd-settings')||'{}')}catch(e){return {}}}
+function setSave(o){try{localStorage.setItem('cd-settings',JSON.stringify(o))}catch(e){}}
+function applyTheme(t){const r=document.documentElement;if(t==='dark'||t==='light')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme')}
+function syncSettings(){const o=setLoad(),t=o.theme||'auto';$('setAuto').checked=o.auto!==false;$('setPrint').value=o.print||'default';$('setLang').checked=!!o.anyLang;document.querySelectorAll('input[name=theme]').forEach(x=>x.checked=x.value===t)}
+document.querySelectorAll('input[name=theme]').forEach(x=>x.onchange=()=>{if(!x.checked)return;const o=setLoad();o.theme=x.value;setSave(o);applyTheme(x.value)});
+function fmtB(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(1)+' GB'}
+async function refreshStorage(){
+ const el=$('stInfo');let lines=[];
+ try{const all=await dbAll();lines.push('Saved decks: '+all.length+' ('+fmtB(all.reduce((a,r)=>a+JSON.stringify(r).length,0))+')')}catch(e){lines.push('Saved decks: unavailable')}
+ try{const t=localStorage.getItem('cd-templates')||'[]';lines.push('Templates: '+JSON.parse(t).length+' ('+fmtB(t.length)+')')}catch(e){lines.push('Templates: unavailable')}
+ try{const f=await fontAll();lines.push('Imported fonts: '+f.length+' ('+fmtB(f.reduce((a,r)=>a+(r.data&&r.data.byteLength||0),0))+')')}catch(e){lines.push('Imported fonts: unavailable')}
+ try{if(navigator.storage&&navigator.storage.estimate){const q=await navigator.storage.estimate();lines.push('Browser total for this site: '+fmtB(q.usage||0)+(q.quota?' of about '+fmtB(q.quota):''))}}catch(e){}
+ el.textContent='';lines.forEach(l=>{const d=document.createElement('div');d.textContent=l;el.append(d)});
+}
+function twoTap(id,label,fn){const b=$(id);let t=null;b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again to confirm';t=setTimeout(()=>{delete b.dataset.arm;b.textContent=label},4000);return}clearTimeout(t);delete b.dataset.arm;b.textContent=label;try{$('stMsg').textContent=await fn()||''}catch(e){$('stMsg').textContent='That could not be completed.'}refreshStorage()}}
+twoTap('stTpl','Clear templates',async()=>{tplStore([]);tplFill();return 'Templates cleared.'});
+twoTap('stFont','Clear imported fonts',async()=>{const f=await fontAll();for(const r of f)await fontDel(r.id);return f.length?'Imported fonts removed. They disappear from the font list after you reload the page.':'There were no imported fonts.'});
+twoTap('stCache','Clear offline app cache',async()=>{if(!window.caches)return 'No offline cache in this browser.';const k=await caches.keys();for(const n of k)await caches.delete(n);return k.length?'Offline cache cleared. It is rebuilt next time you load the site online.':'There was no offline cache.'});
+twoTap('stDecks','Delete all saved decks',async()=>{const all=await dbAll();for(const r of all)await dbDel(r.id);deck.saved=false;deck.dirty=deck.cards.length>0;if(deckMode)setStatus('Not saved yet');await refreshSaved();return all.length?'Deleted '+all.length+(all.length===1?' saved deck.':' saved decks.')+' The deck on screen is kept until you leave it.':'There were no saved decks.'});
+$('setAuto').onchange=()=>{const o=setLoad();o.auto=$('setAuto').checked;setSave(o)};
+$('setPrint').onchange=()=>{const o=setLoad();o.print=$('setPrint').value;setSave(o)};
+$('setLang').onchange=()=>{const o=setLoad();o.anyLang=$('setLang').checked;setSave(o)};
+$('mSettings').onclick=()=>{syncSettings();$('stMsg').textContent='';showStep('settings');refreshStorage()};
+$('sBack').onclick=()=>showStep('main');
 $('addNew').onclick=()=>addToDeck(true);
 $('addSingle').onclick=()=>{
  if(!deck.name){openMenu(true);showStep('name');pendingAdd=true;$('deckIn').focus();return}
@@ -1638,7 +1704,7 @@ function loadArtCanvas(u){
 }
 async function scryArt(u){
  const c=await loadArtCanvas(u);
- img=c;userImg=true;ox=oy=0;zoom=1;$('zoom').value=1;drop.textContent='Image loaded \u2014 tap or drop another to replace it';draw();
+ img=c;userImg=true;ox=oy=0;zoom=1;$('zoom').value=1;drop.textContent='Image loaded \u2014 '+TAPW.toLowerCase()+' or drop another to replace it';draw();
 }
 function parseClassText(text){
  const L=text.split('\n').map(x=>x.trim()),idx=[];
@@ -1816,10 +1882,26 @@ function matchCard(e,cards){
  const n=(e.name||'').toLowerCase();
  return cards.find(c=>c.name.toLowerCase()===n||c.name.split(' // ')[0].toLowerCase()===n)||null;
 }
+const prefMemo=new Map();
+async function preferPrints(res){
+ const o=setLoad(),pref=o.print||'default';if(pref==='default')return;
+ const lang=o.anyLang?' lang:any':'',order=pref==='newest'?'order=released&dir=desc':pref==='oldest'?'order=released&dir=asc':'order=usd&dir=asc';
+ for(const r of res){
+  if(!r.card||r.e.id||(r.e.set&&r.e.cn))continue;
+  const nm=r.card.name,key=pref+'|'+lang+'|'+nm;
+  if(!prefMemo.has(key)){
+   let pick=null;
+   try{const q='!"'+nm.replace(/"/g,'')+'" game:paper'+(pref==='cheapest'?' usd>0':'')+lang,j=await fetch('https://api.scryfall.com/cards/search?unique=prints&'+order+'&q='+encodeURIComponent(q),{headers:SCRYH});if(j.ok){const d=(await j.json()).data;if(d&&d[0])pick=d[0]}}catch(e){}
+   prefMemo.set(key,pick);await sleep(110);
+  }
+  const pk=prefMemo.get(key);if(pk)r.card=pk;
+ }
+}
 async function resolveEntries(entries){
  let cards=await scryCollection(entries.map(identOf));
  const res=entries.map(e=>({e,card:matchCard(e,cards)})),miss=res.filter(r=>!r.card&&r.e.name);
  if(miss.length){await sleep(120);cards=cards.concat(await scryCollection(miss.map(r=>({name:r.e.name}))));miss.forEach(r=>r.card=matchCard({name:r.e.name},cards))}
+ await preferPrints(res);
  const byId=new Map();
  res.filter(r=>r.card).forEach(r=>{if(byId.has(r.card.id))byId.get(r.card.id).qty+=r.e.qty;else byId.set(r.card.id,{qty:r.e.qty,card:r.card})});
  return {found:[...byId.values()],notFound:res.filter(r=>!r.card).map(r=>r.e.name)};
@@ -1898,9 +1980,9 @@ const printArt=c=>{const f=(c.card_faces&&c.card_faces[0])||{};return (c.image_u
 const printArtist=c=>c.artist||((c.card_faces&&c.card_faces[0]&&c.card_faces[0].artist)||'');
 const printIll=c=>c.illustration_id||((c.card_faces&&c.card_faces[0]&&c.card_faces[0].illustration_id)||'');
 async function loadPrints(oid,name){
- const key=oid||('n:'+name);if(prCache.has(key))return prCache.get(key);
+ const key=(oid||('n:'+name))+(setLoad().anyLang?'|any':'');if(prCache.has(key))return prCache.get(key);
  const q=oid?'oracleid:'+oid:'!"'+name.replace(/"/g,'')+'"';
- let url='https://api.scryfall.com/cards/search?unique=art&order=released&dir=desc&q='+encodeURIComponent(q),out=[];
+ let url='https://api.scryfall.com/cards/search?unique=art&order=released&dir=desc&q='+encodeURIComponent(q+(setLoad().anyLang?' lang:any':'')),out=[];
  for(let i=0;i<5&&url;i++){
   const r=await fetch(url,{headers:SCRYH});if(r.status===404)break;if(!r.ok)throw new Error('HTTP '+r.status);
   const j=await r.json();out=out.concat((j.data||[]).filter(printArt));url=j.has_more?j.next_page:null;if(url)await sleep(110);
