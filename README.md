@@ -25,3 +25,7 @@ Questions, ideas and bug reports are welcome in the **Discussions** tab of this 
 ## Disclaimer
 
 This is an unofficial fan project. It is not affiliated with or endorsed by Wizards of the Coast. Card names, text and art imported from Scryfall belong to their owners. Please use proxies only for casual play and testing, not to pass off as real cards.
+
+## AI disclosure
+
+This tool was made with the help of AI (Claude, by Anthropic). The AI helped write and test the code, and the project was directed and reviewed by its creator.
