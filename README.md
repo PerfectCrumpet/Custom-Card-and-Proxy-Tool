@@ -28,4 +28,4 @@ This is an unofficial fan project. It is not affiliated with or endorsed by Wiza
 
 ## AI disclosure
 
-This tool was made with the help of AI (Claude, by Anthropic). The AI helped write and test the code, and the project was directed and reviewed by its creator.
+This tool was made with the help of AI (Claude, by Anthropic). 
