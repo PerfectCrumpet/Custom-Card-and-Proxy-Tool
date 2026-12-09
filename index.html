@@ -81,6 +81,35 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
 .menu{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 .menubox{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
 .menubox h1{font-size:28px}
+
+.mbrand,.msub,.mshow{display:none}.mh{display:block;margin:18px 0 6px;font-size:18px;font-family:Cinzel,Georgia,serif}.empty{display:none}
+#whatsNew:not(.open) li:nth-child(n+2){display:none}
+#savedList .srow .bigbtn{display:flex;align-items:center;gap:12px}
+#savedList .srow .bigbtn>div{min-width:0}
+.sthumb{width:34px;aspect-ratio:63/88;object-fit:cover;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.35);flex:none;background:var(--line)}
+#savedList{max-height:45vh;overflow-y:auto}
+.mlinks .btn{margin-top:10px}
+@media (min-width:820px){
+.menubox:has(#menuMain:not([hidden])){width:min(1040px,100%);padding:0;overflow:hidden;background:radial-gradient(circle at 24% 50%,var(--panel),var(--bg))}
+.menubox:has(#menuMain:not([hidden]))>h1,.menubox:has(#menuMain:not([hidden]))>#menuSub{display:none}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(620px,84vh);align-items:center}
+.mshow{display:grid;place-items:center;padding:30px 30px 84px;perspective:900px}
+.mtilt{width:min(280px,100%);aspect-ratio:63/88;transition:transform .25s ease;will-change:transform}
+.mtilt{position:relative;transform-style:preserve-3d}.mdeck{position:absolute;inset:0}.mlay,.mc{position:absolute;inset:0;border-radius:5%}.mlay{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 63 88'%3E%3Crect width='63' height='88' fill='%23211a14'/%3E%3Crect x='4' y='4' width='55' height='80' rx='3' fill='none' stroke='%23b8924a' stroke-width='.8'/%3E%3Crect x='7' y='7' width='49' height='74' rx='2' fill='none' stroke='%23b8924a' stroke-opacity='.45' stroke-width='.4'/%3E%3Ccircle cx='31.5' cy='44' r='13' fill='none' stroke='%23b8924a' stroke-width='.8'/%3E%3Ccircle cx='31.5' cy='44' r='7' fill='none' stroke='%23b8924a' stroke-opacity='.7' stroke-width='.5'/%3E%3Cpath d='M31.5 36l4 8-4 8-4-8z' fill='%23b8924a' fill-opacity='.85'/%3E%3C/svg%3E") center/100% 100%;box-shadow:0 1px 3px rgba(0,0,0,.35);transform:translate(calc(20px + var(--i)*2px),calc(20px + var(--i)*2px));z-index:1}.mlay:first-child{box-shadow:0 18px 30px rgba(0,0,0,.38)}.mc{perspective:800px;z-index:2;will-change:transform;transform:rotate(-4deg)}.mc.top{z-index:3}.mflip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.45,.05,.25,1);border-radius:5%;box-shadow:0 2px 6px rgba(0,0,0,.4)}.mface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:5%;overflow:hidden;background:var(--line)}.mface.back{transform:rotateY(180deg)}.mbk{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 63 88'%3E%3Crect width='63' height='88' fill='%23211a14'/%3E%3Crect x='4' y='4' width='55' height='80' rx='3' fill='none' stroke='%23b8924a' stroke-width='.8'/%3E%3Crect x='7' y='7' width='49' height='74' rx='2' fill='none' stroke='%23b8924a' stroke-opacity='.45' stroke-width='.4'/%3E%3Ccircle cx='31.5' cy='44' r='13' fill='none' stroke='%23b8924a' stroke-width='.8'/%3E%3Ccircle cx='31.5' cy='44' r='7' fill='none' stroke='%23b8924a' stroke-opacity='.7' stroke-width='.5'/%3E%3Cpath d='M31.5 36l4 8-4 8-4-8z' fill='%23b8924a' fill-opacity='.85'/%3E%3C/svg%3E") center/100% 100%}.mface img{width:100%;height:100%;display:block;object-fit:cover}.mshow{position:relative}.mcap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:13px;color:var(--mute);min-height:18px;padding:0 20px}@media (prefers-reduced-motion:reduce){.mflip{transition:none}}
+.mbrand{display:block;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:30px;line-height:1.15}
+.msub{display:block;color:var(--mute);margin:6px 0 14px;font-size:16px}
+.mright{padding:28px 34px 24px 6px;min-width:0}
+.mside .bigbtn{margin-top:8px;padding:11px 16px;min-height:0}
+.mside .bigbtn strong{font-size:17px;margin:0}.mside .bigbtn span{display:none}.menu:has(#menuMain:not([hidden])){align-items:safe center}.mm{align-items:start!important}.mshow{align-self:center;position:sticky;top:0}
+#whatsNew:not(.open){display:flex;align-items:center;gap:8px;padding:6px 10px!important}#whatsNew:not(.open) ul{margin:0!important;padding:0!important;flex:1;min-width:0;list-style:none}#whatsNew:not(.open) li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#whatsNew:not(.open) .btn{padding:2px 10px!important;font-size:13px!important;min-height:0;flex:none}#whatsNew:not(.open) strong{flex:none}
+.mside #mNew{background:#8b3a1f;border-color:#8b3a1f;color:#fff}.mside #mNew span{color:rgba(255,255,255,.8)}
+#savedList{max-height:min(30vh,300px);overflow-y:auto;padding-right:2px}
+.mright #whatsNew{margin:0 0 12px!important;font-size:14px!important}
+.mlinks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.mlinks .btn{width:auto!important;margin:0!important;padding:6px 14px!important;min-height:0;font-size:14px!important;display:inline-block!important;text-decoration:none}
+.mlinks .credit{width:100%;padding:6px 0 0;text-align:left;font-size:12px}
+#savedWrap[hidden]~#emptyDecks{display:block;color:var(--mute);padding:14px 0;font-size:15px}
+}
 .menubox.wide{width:min(1560px,100%)}
 .setgrid{column-width:270px;column-gap:28px}
 .setsec{break-inside:avoid;padding-bottom:6px}.setsec>div:first-child{margin-top:0!important}.setsec{padding-top:8px}.setsec input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -104,6 +133,28 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
 .bigbtn strong{display:block;font-family:Cinzel,Georgia,serif;font-size:20px;margin-bottom:4px}
 .bigbtn span{color:var(--mute);font-size:16px}
 .deck{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
+
+.deck{position:fixed;top:0;right:0;bottom:0;width:min(360px,100vw);z-index:45;margin:0!important;border-radius:14px 0 0 14px;border-width:0 0 0 1px;box-shadow:-8px 0 28px rgba(0,0,0,.35);padding:12px;display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease,visibility .22s}
+.deck[hidden]{display:none}
+.deck:not(.open){transform:translateX(105%);visibility:hidden}
+.deckhead{align-items:center;gap:8px}.dkgap{flex:1}
+.dkpill{background:var(--line);border-radius:12px;padding:1px 10px;font-size:13px;white-space:nowrap}
+.deckhead strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.deckhead .btn{flex:none!important}
+.dkbtn{padding:5px 14px!important;font-size:14px!important;margin:0!important;width:auto!important}
+.deck .deckgrid{flex:1;min-height:90px;max-height:none;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));overflow-y:auto;overflow-x:hidden;margin-top:8px;padding:4px 2px}
+.deck #deckCtl{flex:none}
+.dkbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;flex:none}
+.dcard.dragover{outline:2px dashed var(--accent,#c9a24b);outline-offset:2px}
+.dktip{position:fixed;z-index:46;width:250px;background:var(--panel);color:var(--ink);border:2px solid #8b3a1f;border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:14px;line-height:1.4}
+.dktip[hidden]{display:none}.dktip b{display:block;margin-bottom:2px}.dktip .btn{margin-top:8px;padding:4px 18px!important;font-size:14px!important;width:auto!important;min-height:0!important;display:inline-block}
+.dktip::after{content:"";position:absolute;left:var(--ax,200px);width:14px;height:14px;background:var(--panel);border:2px solid #8b3a1f;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg);bottom:-9px}
+.dktip.below::after{bottom:auto;top:-9px;transform:translateX(-50%) rotate(225deg)}
+.dkfab{touch-action:none;cursor:grab}.dkfab.drag{cursor:grabbing}
+.dkfab{position:fixed;right:16px;bottom:16px;z-index:44;width:112px;height:112px;border-radius:50%;border:0;background:#8b3a1f;color:#fff;font:700 34px Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;display:grid;place-items:center;padding:0}
+.dkfab[hidden]{display:none}.dkfab small{display:block;font-size:18px;font-weight:400;margin-top:-4px;letter-spacing:.04em}
+.dkfab span{display:block;line-height:1}
+@media (min-width:1300px){body.dockopen{padding-right:370px}}
 .deckhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .deckhead strong{font-family:Cinzel,Georgia,serif;font-size:15px}
 .deckhead span{color:var(--mute);font-size:14px}
@@ -250,7 +301,7 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
 .dvtools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.dvtools .btn:first-child{grid-column:1/-1}
 .urow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .actions .deck{margin-top:4px}
-.actions .deck .btn{margin-top:8px!important}
+.actions .deck .btn{margin-top:0!important;min-height:0}.actions .deck .deckhead .btn{width:auto!important;padding:5px 14px!important;font-size:14px!important}.actions .deck .dkbar .btn{width:auto!important;flex:1 1 40%;padding:9px 6px!important;font-size:15px!important}.actions .deck .dkbar{margin-top:8px}.actions .deck .dctl,.actions .deck #dvClr{}
 #msg{min-height:0}
 @media (min-width:821px){
  .preview{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding:0 2px 2px}
@@ -421,17 +472,26 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
  <div class="menubox">
   <h1 id="menuTitle">Custom Card and Proxy Tool</h1>
   <p class="sub" id="menuSub">A powerful, copyright-friendly proxy and custom card tool.</p>
-  <div id="menuMain">
-   <div id="whatsNew" hidden style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;line-height:1.5"><strong>What’s new</strong><ul style="margin:6px 0 8px;padding-left:20px"><li>Mana cost builder: click the mana cost box to pick symbols and generic mana</li><li>Description editor: click the description box for bold, italic, underline, alignment, fonts (upload your own) and mana symbols</li><li>Keyword helper now sits beside Mana symbols in the editor</li><li>Layout picker: choose Planeswalker, Saga, Class, Level up, Equipment and more as tiles</li><li>Meld cards can use layouts on both halves and the melded back, in either stack orientation</li><li>Example styles in the Templates box, including a new Drive-in poster style, all made with the advanced editor. The Anton poster font is now built in</li><li>Advanced editor: new Draw tool with free draw, lines, boxes, circles and a mirror, so you only draw half a card</li><li>Advanced editor: add and drag points on any box or border to reshape it (cones, arches, notches), with a mirror option, now also on the artwork frame</li><li>Advanced editor: artwork upload, zoom, position and image tools now live on the right, on the Artwork item</li><li>Advanced editor: Duplicate button copies a border, box or image box onto a new layer. Each image box has its own picture</li><li>Advanced editor: new Mask section on every item (box, ellipse or your own shape, with invert)</li><li>Downloads: new Ultra (1200 dpi) quality for the sharpest prints</li><li>New Feedback button on this menu opens our GitHub Discussions, for ideas and bug reports</li><li>Press <b>?</b> to see the keyboard shortcuts</li></ul><button type="button" class="btn" id="wnOk" style="padding:4px 14px">Got it</button></div>
+  <div id="menuMain" class="mm">
+  <div class="mshow" aria-hidden="true"><div class="mtilt" id="mTilt"><div class="mdeck" id="mStack"><div class="mlay" style="--i:5"></div><div class="mlay" style="--i:4"></div><div class="mlay" style="--i:3"></div><div class="mlay" style="--i:2"></div><div class="mlay" style="--i:1"></div><div class="mc" id="mcB"><div class="mflip" style="transform:rotateY(180deg)"><div class="mface"><img id="mShowImg2" alt="" hidden></div><div class="mface back mbk"></div></div></div><div class="mc top" id="mcA"><div class="mflip"><div class="mface"><img id="mShowImg" alt="" hidden></div><div class="mface back mbk"></div></div></div></div></div><div class="mcap" id="mCap"></div></div>
+  <div class="mright">
+  <div class="mbrand">Custom Card and<br>Proxy Tool</div><div class="msub">A powerful, copyright-friendly proxy and custom card tool.</div>
+   <div id="whatsNew" hidden style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;line-height:1.5"><strong>What’s new</strong><ul style="margin:6px 0 8px;padding-left:20px"><li>New Art styles: Porthole, Art deco and Torii. The main menu card now shows them too, and can pull planeswalkers.</li><li>The main menu card now also shows Futureshifted, Tarot arch and Terminal.</li><li>Two new card styles in the Art style list: Tarot arch and Terminal. Pick one for an instant look, then fine-tune it in the Advanced editor.</li><li>Extended art now matches real cards: the artwork runs up behind the title bar and stops at the type line, with a solid rules box below.</li><li>New main menu: a random Scryfall card in a different frame style is dealt from a deck every 10 seconds, beside a Your decks list with thumbnails.</li><li>Deck button: a round button shows your card count and can be dragged anywhere. Press it for a side drawer with search, sort, filters and export, and drag thumbnails to reorder.</li><li>Mana cost builder: click the mana cost box to pick symbols and generic mana</li><li>Description editor: click the description box for bold, italic, underline, alignment, fonts (upload your own) and mana symbols</li><li>Keyword helper now sits beside Mana symbols in the editor</li><li>Layout picker: choose Planeswalker, Saga, Class, Level up, Equipment and more as tiles</li><li>Meld cards can use layouts on both halves and the melded back, in either stack orientation</li><li>Example styles in the Templates box, including a new Drive-in poster style, all made with the advanced editor. The Anton poster font is now built in</li><li>Advanced editor: new Draw tool with free draw, lines, boxes, circles and a mirror, so you only draw half a card</li><li>Advanced editor: add and drag points on any box or border to reshape it (cones, arches, notches), with a mirror option, now also on the artwork frame</li><li>Advanced editor: artwork upload, zoom, position and image tools now live on the right, on the Artwork item</li><li>Advanced editor: Duplicate button copies a border, box or image box onto a new layer. Each image box has its own picture</li><li>Advanced editor: new Mask section on every item (box, ellipse or your own shape, with invert)</li><li>Downloads: new Ultra (1200 dpi) quality for the sharpest prints</li><li>New Feedback button on this menu opens our GitHub Discussions, for ideas and bug reports</li><li>Press <b>?</b> to see the keyboard shortcuts</li></ul><button type="button" class="btn" id="wnOk" style="padding:4px 14px">Got it</button> <button type="button" class="btn" id="wnMore" style="padding:4px 14px" aria-expanded="false">Show all</button></div>
+  <div class="mside">
    <button type="button" class="bigbtn" id="mNew"><strong>New Card</strong><span>Design a single card and download it as a JPEG.</span></button>
    <button type="button" class="bigbtn" id="mDeck"><strong>New Deck</strong><span>Name a deck, then build it one card at a time.</span></button>
    <button type="button" class="bigbtn" id="mImport"><strong>Import a Deck</strong><span>Paste a deck list or load an export file.</span></button>
    <button type="button" class="bigbtn" id="mResume" hidden><strong id="mResumeT">Resume deck</strong><span>Go back to the deck you were building.</span></button>
-   <div id="savedWrap" hidden><div style="margin:20px 0 4px;color:var(--mute);font-size:15px;letter-spacing:.06em;text-transform:uppercase">Saved decks</div><div id="savedList"></div><div id="savedNote" role="status" style="font-size:15px;color:var(--mute);margin-top:8px;min-height:20px"></div></div>
+  </div>
+   <div id="savedWrap" hidden><h2 class="mh">Your decks</h2><div id="savedList"></div><div id="savedNote" role="status" style="font-size:15px;color:var(--mute);margin-top:8px;min-height:20px"></div></div>
+   <div id="emptyDecks" class="empty">No saved decks yet. Start a New Deck or import one, then press Save and it will show up here.</div>
+  <div class="mlinks">
    <button type="button" class="btn" id="mSettings" style="width:100%;margin-top:16px">Settings</button>
    <a class="btn" id="mFeedback" href="https://github.com/PerfectCrumpet/Custom-Card-and-Proxy-Tool/discussions" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;width:100%;margin-top:10px" title="Opens the GitHub Discussions page in a new tab">Feedback (GitHub)</a>
    <button type="button" class="btn" id="mClose" hidden style="width:100%;margin-top:14px">Back to editor</button>
    <div class="credit">Created by PerfectCrumpet</div>
+  </div>
+  </div>
   </div>
   <div id="menuSettings" hidden>
    <h2 style="margin:0 0 4px;font-size:22px">Settings</h2>
@@ -595,7 +655,7 @@ Whenever Ember Warden attacks, it deals 1 damage to each opponent.
   </div>
   <div class="panel" id="artPanel"><h2>Artwork</h2>
     <div id="mOriWrap" hidden><label for="mOri" style="margin-top:0">Back orientation</label><select id="mOri"><option value="h">Side by side (landscape)</option><option value="v">Stacked (halves turned sideways)</option></select></div>
-    <label for="artMode" style="margin-top:0">Art style</label><select id="artMode"><option value="normal">Standard</option><option value="extended">Extended art</option><option value="fullart">Full Art</option><option value="full">Full Art Alternative</option><option value="future">Futureshifted</option><option value="borderless">Borderless</option><option value="showcase">Showcase</option><option value="retro93">Retro 1993</option><option value="retro97">Retro 1997</option></select>
+    <label for="artMode" style="margin-top:0">Art style</label><select id="artMode"><option value="normal">Standard</option><option value="extended">Extended art</option><option value="fullart">Full Art</option><option value="full">Full Art Alternative</option><option value="future">Futureshifted</option><option value="borderless">Borderless</option><option value="showcase">Showcase</option><option value="retro93">Retro 1993</option><option value="retro97">Retro 1997</option><optgroup label="Styles"><option value="tarot">Tarot arch</option><option value="terminal">Terminal</option><option value="porthole">Porthole</option><option value="deco">Art deco</option><option value="torii">Torii</option></optgroup></select>
     <div id="prWrap" hidden style="margin-top:12px"><label for="prSel" style="margin-top:0">Artwork from another set</label><select id="prSel"></select><div id="prMsg" role="status" style="font-size:14px;color:var(--mute);margin-top:6px;min-height:18px"></div></div>
     <div style="height:12px"></div>
     <div id="artTools">
@@ -633,7 +693,9 @@ Whenever Ember Warden attacks, it deals 1 damage to each opponent.
   <button type="button" class="btn" id="newCardBtn" style="width:100%;margin-top:8px;padding:11px;font-size:17px">Reset</button>
   <div class="hint" style="margin:0;font-size:13px">Cards download at 63 × 88 mm (1200 dpi Ultra, 600 dpi High or 300 dpi Standard).</div>
   <div id="msg"></div>
-  <div class="deck" id="deckPanel" hidden aria-label="Deck"><div class="deckhead"><strong id="deckName"></strong><span id="deckCount"></span></div>
+  <button type="button" class="dkfab" id="dockFab" hidden aria-label="Open deck" aria-expanded="false"><div><span id="dockFabN">0</span><small>deck</small></div></button>
+  <div class="dktip" id="dockTip" role="dialog" aria-label="About the deck button" hidden><b>Your deck lives here</b>This round button opens your deck: thumbnails, search, filters, export and download. Drag it anywhere if it is in the way.<br><button type="button" class="btn" id="dockTipOk">Got it</button></div>
+  <div class="deck" id="deckPanel" hidden aria-label="Deck"><div class="deckhead"><strong id="deckName"></strong><span id="deckCount" class="dkpill"></span><span class="dkgap"></span><button type="button" class="btn dkbtn" id="dockTgl">Close</button><button type="button" class="btn dkbtn" id="saveDeck">Save</button></div>
    <div id="deckStatus" role="status" style="color:var(--mute);font-size:14px;margin-top:2px"></div><div id="deckCtl" hidden style="margin-top:8px">
     <input type="search" id="dvQ" placeholder="Search name or type" aria-label="Search the deck" style="width:100%">
     <div class="dctl"><div><label for="dvSort">Sort</label><select id="dvSort"><option value="added">Order added</option><option value="name">Name A to Z</option><option value="nameD">Name Z to A</option><option value="mv">Mana value, low to high</option><option value="mvD">Mana value, high to low</option><option value="qty">Most copies</option><option value="type">Card type</option></select></div>
@@ -643,10 +705,7 @@ Whenever Ember Warden attacks, it deals 1 damage to each opponent.
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span id="dvShown" style="font-size:13px;color:var(--mute)"></span><button type="button" class="btn" id="dvClr" style="padding:2px 10px;font-size:13px" hidden>Clear filters</button></div>
    </div>
    <div class="deckgrid" id="deckGrid"></div>
-   <button type="button" class="btn" id="viewDeck" style="width:100%;margin-top:10px;padding:10px;font-size:16px" disabled>Deck view</button>
-   <button type="button" class="btn" id="saveDeck" style="width:100%;margin-top:10px;padding:10px;font-size:16px">Save deck</button>
-   <button type="button" class="btn" id="dlDeck" style="width:100%;margin-top:10px;padding:10px;font-size:16px" disabled>Download deck as JPEGs</button>
-   <button type="button" class="btn" id="xlDeck" style="width:100%;margin-top:10px;padding:10px;font-size:16px" disabled>Export deck list or code</button></div>
+   <div class="dkbar"><button type="button" class="btn" id="viewDeck" disabled>Deck view</button><button type="button" class="btn" id="xlDeck" disabled>Export list or code</button><button type="button" class="btn" id="dlDeck" disabled>Download deck</button></div></div>
   </div>
 </div>
 </div>
@@ -691,7 +750,9 @@ function syncOpts(){if((type===TRKN||type===TKN||type===PLN)&&$('pxOn').checked)
 const $=id=>document.getElementById(id);
 const TAPW=(()=>{try{return matchMedia('(pointer: coarse)').matches?'Tap':'Click'}catch(e){return 'Tap'}})();document.querySelectorAll('.tapw').forEach(e=>e.textContent=TAPW);
 const cv=$('c');let ctx=cv.getContext('2d');
-const ARTS={meld:{x:56,y:102,w:1148,h:420},battle:{x:56,y:102,w:492,h:440},normal:{x:56,y:100,w:518,h:380},extended:{x:22,y:92,w:W-44,h:H-22-92},full:{x:22,y:22,w:W-44,h:H-44},fullart:{x:30,y:30,w:W-60,h:H-60}};
+var PRESETS={};
+function FAM(k,d){const o=adv&&adv.g&&adv.g[k];return o&&o.font?'"'+String(o.font).replace(/"/g,'')+'"':d}
+const ARTS={meld:{x:56,y:102,w:1148,h:420},battle:{x:56,y:102,w:492,h:440},normal:{x:56,y:100,w:518,h:380},extended:{x:22,y:22,w:W-44,h:518},full:{x:22,y:22,w:W-44,h:H-44},fullart:{x:30,y:30,w:W-60,h:H-60}};
 let ART=ARTS.normal,artMode='normal',IFX={r:0,fx:0,fy:0,b:100,c:100,s:100};
 
 // type chips
@@ -923,28 +984,28 @@ function drawBase(){
  const left=type==='Land'||type===TKN?W-50:mana($('cost').value,W-50,64);
  ctx.fillStyle='#14110d';ctx.textBaseline='alphabetic';
  let fs=27;const name=$('name').value,dI=dfcIcon(),nx=dI?92:56;
- do{ctx.font='700 '+fs+'px Cinzel,Georgia,serif';fs--}while(ctx.measureText(name).width>left-62-(nx-56)&&fs>12);
+ do{ctx.font='700 '+fs+'px '+FAM('box:38,38','Cinzel')+',Georgia,serif';fs--}while(ctx.measureText(name).width>left-62-(nx-56)&&fs>12);
  ctx.fillText(name,nx,73);if(dI)drawDfcIcon(dI,66,64);
 
  if(mode==='normal')drawArt(T,A,true);
  if(mode==='fullart'){drawFA(T);return}
  // type bar
- ctx.globalAlpha=mode==='full'?.78:mode==='extended'?.9:1;if(T.e||T.s)BOW=3;bar(38,494,W-76,46,14,T);BOW=0;ctx.globalAlpha=1;
+ ctx.globalAlpha=mode==='full'?.78:1;if(T.e||T.s)BOW=3;bar(38,494,W-76,46,14,T);BOW=0;ctx.globalAlpha=1;
  ctx.fillStyle='#14110d';let ts=23;const tl=$('type').value;
- do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>W-130&&ts>11);
+ do{ctx.font='700 '+ts+'px '+FAM('box:38,494','Cinzel')+',Georgia,serif';ts--}while(ctx.measureText(tl).width>W-130&&ts>11);
  ctx.fillText(tl,56,523);
  drawGem(W-62,517,10);
 
  // rules box
  const B={x:46,y:550,w:W-92,h:236};
  const AD=isAd(),AW=Math.round(B.w*.45),RB=AD?{x:B.x+AW+8,y:B.y,w:B.w-AW-8,h:B.h}:B;
- if(AD){ctx.globalAlpha=mode==='full'?.74:mode==='extended'?.88:1;bar(B.x,B.y,AW,B.h,8,T,T.t);ctx.globalAlpha=1;drawAdv({x:B.x,y:B.y,w:AW,h:B.h})}
- ctx.globalAlpha=mode==='full'?.74:mode==='extended'?.88:1;bar(RB.x,RB.y,RB.w,RB.h,8,T,T.t);ctx.globalAlpha=1;
+ if(AD){ctx.globalAlpha=mode==='full'?.74:1;bar(B.x,B.y,AW,B.h,8,T,T.t);ctx.globalAlpha=1;drawAdv({x:B.x,y:B.y,w:AW,h:B.h})}
+ ctx.globalAlpha=mode==='full'?.74:1;bar(RB.x,RB.y,RB.w,RB.h,8,T,T.t);ctx.globalAlpha=1;
  const pad=20,mw=RB.w-pad*2,mh=RB.h-pad*1.4;
  const desc=pw||spec?'':$('desc').value;
  const eq=isEquip();let size=29,lines,lh;
  do{
-  ctx.font='400 '+size+'px "EB Garamond",Georgia,serif';
+  ctx.font='400 '+size+'px '+FAM('box:46,550','"EB Garamond"')+',Georgia,serif';
   lines=wrap(symText(desc),mw);lh=size*1.2;size--;
  }while((lines.length+(eq?1.15:0))*lh>mh&&size>11);
  if(eq&&!desc.trim())lines=[];
@@ -956,7 +1017,7 @@ function drawBase(){
   if(l===''&&(T.e||T.s)&&!pw&&!spec){const ly=y-lh*0.28,lg=ctx.createLinearGradient(B.x+pad,0,B.x+B.w-pad,0);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(.5,'rgba(60,70,80,.6)');lg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=lg;ctx.fillRect(B.x+pad,ly,B.w-pad*2,1.3);ctx.fillStyle='#14110d'}
   const startsPar=i===0||lines[i-1]==='';
   if(startsPar)ital=/^[“"‘']/.test(stripMk(l));
-  ctx.font=(ital?'italic ':'')+'400 '+(size+1)+'px "EB Garamond",Georgia,serif';
+  ctx.font=(ital?'italic ':'')+'400 '+(size+1)+'px '+FAM('box:46,550','"EB Garamond"')+',Georgia,serif';
   drawRich(l,RB.x+pad,y);y+=lh;
  });
  if(eq){y+=lh*.15;equipLine(RB.x+pad,y,size+1,false)}
@@ -964,7 +1025,7 @@ function drawBase(){
 
  // P/T box
  if(pw)drawPW(B,T);
- artistText(T,46,832,mode!=='normal');
+ artistText(T,46,832,mode!=='normal'&&mode!=='extended');
  const pt=!pw&&spec!=='cl'&&$('ptOn').checked?$('pt').value.trim():'';
  if(pt){
   bar(W-170,794,124,46,14,T,T.q);
@@ -1100,7 +1161,7 @@ $('pwl').addEventListener('input',draw);
   w.style.marginBottom='14px';l.style.marginTop='0';c.setAttribute('aria-label','Level '+n+' cost');t.setAttribute('aria-label','Level '+n+' ability');t.style.minHeight='64px';t.style.marginTop='8px';
   [c,t].forEach(e=>e.addEventListener('input',draw));w.append(l,c,t);$('clRows').appendChild(w)});
 })();
-$('artMode').onchange=()=>{artMode=$('artMode').value;ox=oy=0;$('futOn').checked=FUTM();syncPW();syncBattle();syncAd();syncOpts();draw()};
+$('artMode').onchange=()=>{const v=$('artMode').value;if(PRESETS[v]){artMode='normal';adv=JSON.parse(JSON.stringify(PRESETS[v]));adv._preset=v}else{if(adv&&adv._preset){if(!adv._ed)adv=null;else delete adv._preset}artMode=v}ox=oy=0;$('futOn').checked=FUTM();syncPW();syncBattle();syncAd();syncOpts();draw()};
 function syncPW(){const bv=isBV(),ok=type!=='Land'&&type!==TRKN&&type!==TKN&&type!==PLN&&!bv&&!bonly()&&!fuse&&!spec&&!$('futOn').checked,on=$('pwOn').checked&&ok;$('pwLbl').hidden=!ok;$('pwPanel').hidden=!on;$('desc').hidden=on;$('desc').previousElementSibling.hidden=on;$('pt').parentElement.hidden=on||bv||fuse}
 function setPW(on){if(on&&spec)setSpec('');if(on&&eqActive)setEq(false);$('pwOn').checked=on;if(on&&!pwActive){pwSaved=$('type').value;$('type').value=pwType;pwActive=true}else if(!on&&pwActive){pwType=$('type').value;$('type').value=pwSaved;pwActive=false}syncPW();syncBattle();draw()}
 $('pwOn').onchange=()=>setPW($('pwOn').checked);
@@ -1415,7 +1476,7 @@ function restore(s){
  [1,2,3,4].forEach(i=>{$('pwc'+i).value=s.v.pc[i-1];$('pwt'+i).value=s.v.pt[i-1]});
  {const q=s.sp||{};spec=q.spec||'';specSaved=q.specSaved||'';specDescSaved=q.specDescSaved||'';Object.assign(specTC,q.tc||{lv:'Creature \u2014 Wizard',cl:'Enchantment \u2014 Class'});Object.assign(specDC,q.dc||{});$('lvOn').checked=spec==='lv';$('clOn').checked=spec==='cl';
   [1,2,3].forEach(i=>{const r=(s.v.lv||LVD)[i-1];$('lvr'+i).value=r[0];$('lvp'+i).value=r[1];$('lvt'+i).value=r[2]});[2,3].forEach(i=>{const r=(s.v.cl||CLD)[i-2];$('clc'+i).value=r[0];$('clt'+i).value=r[1]});[1,2,3,4].forEach(i=>{const r=(s.v.sg||SGD)[i-1];$('sgl'+i).value=r[0];$('sgt'+i).value=r[1]});$('sgCr').checked=!!s.v.sgc;$('sgOn').checked=spec==='sg'}
- $('artMode').value=artMode;$('futOn').checked=FUTM();$('zoom').value=zoom;
+ $('artMode').value=artMode;if(adv&&adv._preset&&PRESETS[adv._preset])$('artMode').value=adv._preset;$('futOn').checked=FUTM();$('zoom').value=zoom;
  chipSync();
  mo.hidden=!s.multi;mcSync();
  drop.textContent=userImg?'Image loaded \u2014 drop another to replace it':TAPW+' here, or drop an image, to upload artwork';
@@ -1502,13 +1563,14 @@ function showStep(n){
  document.querySelector('.menubox').classList.toggle('wide',n==='settings');
  $('menuMain').hidden=n!=='main';$('menuSub').hidden=n!=='main';$('menuSettings').hidden=n!=='settings';$('menuName').hidden=n!=='name';$('menuImport').hidden=n!=='import';$('menuImpName').hidden=n!=='impname';
  if(n==='name'){$('deckIn').value='';$('deckErr').textContent='';$('replNote').hidden=!deck.cards.length;$('replNote').textContent=deck.saved?'Your current deck stays in Saved decks. Starting a new deck replaces the one on screen.':'This will replace the deck you were building, which has not been saved.';setTimeout(()=>$('deckIn').focus(),0)}
+ if(n==='main'&&typeof mStart==='function')mStart();
 }
 function openMenu(fromEditor){
  menu.hidden=false;appEl.inert=true;showStep('main');
  $('mClose').hidden=!fromEditor;
  const r=!!deck.name&&!deckMode;$('mResume').hidden=!r;
  if(r)$('mResumeT').textContent='Resume deck: '+deck.name+' ('+deck.cards.length+(deck.cards.length===1?' card)':' cards)');
- setTimeout(()=>$('mNew').focus(),0);refreshSaved();
+ setTimeout(()=>$('mNew').focus(),0);refreshSaved();mStart();
 }
 let pendingAdd=false;
 function closeMenu(){menu.hidden=true;appEl.inert=false;pendingAdd=false}
@@ -1542,8 +1604,9 @@ function renderDeck(){
    fb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 0-13.7-5.6L4 8.7"/><path d="M4 4v4.7h4.7"/><path d="M4 12a8 8 0 0 0 13.7 5.6L20 15.3"/><path d="M20 20v-4.7h-4.7"/><rect x="9.5" y="8" width="5" height="8" rx="1"/></svg>';
    fb.onclick=e=>{e.stopPropagation();c.side=(c.side+1)%c.sides.length;renderDeck()};d.appendChild(fb)}
   if(c.qty>1){const q=document.createElement('span');q.className='dqty';q.textContent='\u00d7'+c.qty;d.appendChild(q)}
-  d.onclick=()=>editCard(i);
-  d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();editCard(i)}};
+  d.onclick=()=>{editCard(i);if(window.matchMedia('(max-width:820px)').matches)dockSet(false)};
+  if(dview.sort==='added'&&dview.group==='none'&&!dview.q&&!dview.type&&!dview.col){d.draggable=true;d.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};d.ondragover=e=>{e.preventDefault();d.classList.add('dragover')};d.ondragleave=()=>d.classList.remove('dragover');d.ondrop=e=>{e.preventDefault();const f=+e.dataTransfer.getData('text/plain');if(isNaN(f)||f===i)return;const m=deck.cards.splice(f,1)[0];deck.cards.splice(i,0,m);if(editIdx===f)editIdx=i;else if(editIdx!==null){if(f<editIdx&&i>=editIdx)editIdx--;else if(f>editIdx&&i<=editIdx)editIdx++}touchDeck();renderDeck()}}
+  d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();editCard(i);if(window.matchMedia('(max-width:820px)').matches)dockSet(false)}};
   g.appendChild(d);
  });
 }
@@ -1558,7 +1621,27 @@ function editCard(i){
  $('msg').textContent='Editing “'+c.name+'”. Press “Update card in deck” to save your changes.';
  if(window.matchMedia('(max-width:820px)').matches)window.scrollTo({top:0,behavior:'smooth'});
 }
-function applyMode(){appEl.classList.toggle('deckmode',deckMode);$('pageSub').textContent=deckMode?'Design a card, press \u201cAdd to deck\u201d, and repeat. Download the finished deck as JPEGs or a print-ready PDF.':'Design the front of a fantasy trading card and download it as a JPEG.';$('addDeck').hidden=!deckMode;$('addSingle').hidden=deckMode;$('deckPanel').hidden=!deckMode;renderDeck()}
+
+function dockSet(o){const d=$('deckPanel');d.classList.toggle('open',!!o);$('dockFab').setAttribute('aria-expanded',o?'true':'false');document.body.classList.toggle('dockopen',!!o&&!d.hidden);dockPad();if(o)setTimeout(()=>{try{$('dockTgl').focus({preventScroll:true})}catch(e){}},50)}
+function dockPad(){const d=$('deckPanel'),f=$('dockFab'),open=d.classList.contains('open');if(d.hidden&&open){d.classList.remove('open');document.body.classList.remove('dockopen')}f.hidden=d.hidden||d.classList.contains('open');fabClamp();{const t=$('dockTip');t.hidden=f.hidden||tipDone();tipPlace()}$('dockFabN').textContent=deck.cards.reduce((a,c)=>a+(c.qty||1),0)}
+
+const FABK='cd-fabpos',TIPK='cd-fabtip';
+function tipDone(){try{return localStorage.getItem(TIPK)==='1'}catch(e){return false}}
+function fabClamp(){const f=$('dockFab');if(!f.style.left)return;const m=8,w=f.offsetWidth||112,h=f.offsetHeight||112;let x=parseFloat(f.style.left),y=parseFloat(f.style.top);x=Math.min(Math.max(m,x),innerWidth-w-m);y=Math.min(Math.max(m,y),innerHeight-h-m);f.style.left=x+'px';f.style.top=y+'px';f.style.right='auto';f.style.bottom='auto'}
+function tipPlace(){const t=$('dockTip'),f=$('dockFab');if(t.hidden)return;const r=f.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,cx=r.left+r.width/2;let x=Math.min(Math.max(8,cx-w+30),innerWidth-w-8);const above=r.top>h+24;t.classList.toggle('below',!above);t.style.left=x+'px';t.style.top=(above?r.top-h-14:r.bottom+14)+'px';t.style.setProperty('--ax',Math.min(Math.max(20,cx-x),w-20)+'px')}
+(function(){const f=$('dockFab');try{const q=JSON.parse(localStorage.getItem(FABK)||'null');if(q&&isFinite(q.x)&&isFinite(q.y)){f.style.left=q.x+'px';f.style.top=q.y+'px';f.style.right='auto';f.style.bottom='auto'}}catch(e){}
+let st=null,moved=false;
+f.addEventListener('pointerdown',e=>{if(e.button)return;const r=f.getBoundingClientRect();st={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};moved=false;try{f.setPointerCapture(e.pointerId)}catch(_){}});
+f.addEventListener('pointermove',e=>{if(!st)return;if(!moved&&Math.hypot(e.clientX-st.sx,e.clientY-st.sy)<6)return;moved=true;f.classList.add('drag');f.style.left=(e.clientX-st.dx)+'px';f.style.top=(e.clientY-st.dy)+'px';fabClamp();tipPlace()});
+const end=()=>{if(!st)return;st=null;f.classList.remove('drag');if(moved){try{localStorage.setItem(FABK,JSON.stringify({x:parseFloat(f.style.left),y:parseFloat(f.style.top)}))}catch(e){}tipPlace()}};
+f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+f.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();e.preventDefault();moved=false}},true);
+addEventListener('resize',()=>{fabClamp();tipPlace()});
+$('dockTipOk').onclick=()=>{try{localStorage.setItem(TIPK,'1')}catch(e){}$('dockTip').hidden=true};})();
+$('dockTgl').onclick=()=>dockSet(false);$('dockFab').onclick=()=>dockSet(true);
+new MutationObserver(dockPad).observe($('deckCount'),{childList:true,characterData:true,subtree:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('deckPanel').classList.contains('open')&&!document.querySelector('.dldlg:not([hidden]),.dv:not([hidden])'))dockSet(false)});
+function applyMode(){appEl.classList.toggle('deckmode',deckMode);$('pageSub').textContent=deckMode?'Design a card, press \u201cAdd to deck\u201d, and repeat. Download the finished deck as JPEGs or a print-ready PDF.':'Design the front of a fantasy trading card and download it as a JPEG.';$('addDeck').hidden=!deckMode;$('addSingle').hidden=deckMode;$('deckPanel').hidden=!deckMode;renderDeck();dockPad()}
 function thumb(){
  draw();lastLand=isBV()||(fuse&&cv.width>cv.height)||type===PLN;const w=lastLand?460:320,h=Math.round(w*cv.height/cv.width),t=document.createElement('canvas');
  t.width=w;t.height=h;const c=t.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',.88);
@@ -1925,15 +2008,76 @@ function closeDV(){$('dv').hidden=true;$('dvBack').hidden=true;appEl.inert=false
 $('viewDeck').onclick=openDV;$('dvClose').onclick=closeDV;$('dvBack').onclick=closeDV;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').hidden)closeDV()});
 window.addEventListener('beforeunload',e=>{if(deckMode&&deck.cards.length&&!deck.saved){e.preventDefault();e.returnValue=''}});
+
+let mLive=false,mFace=0,mBusy=false,mLastFlip=0,mModeI=0;
+const MODES=[['normal','Standard frame'],['extended','Extended art'],['fullart','Full art'],['full','Full art, alternative'],['borderless','Borderless'],['showcase','Showcase'],['future','Futureshifted'],['tarot','Tarot arch'],['terminal','Terminal'],['porthole','Porthole'],['deco','Art deco'],['torii','Torii']];
+const MQ='game:paper layout:normal lang:en -t:basic -t:saga -t:class -t:battle -is:adventure',MQSL=MQ+' -s:sld -s:slc -s:slu';
+const isSL=c=>/secret\s*lair/i.test(c.set_name||'')||['sld','slc','slu','psld'].includes(c.set);
+function mSetFace(i,src){const im=$('mShowImg');im.src=src;im.hidden=false}
+function mShow(src){if(mLive)return;if(src)mSetFace(mFace,src);else $('mShowImg').hidden=true}
+function mShowAuto(){if(mLive)return;let src=null;try{src=$('c').toDataURL('image/jpeg',.85)}catch(e){}mShow(src)}
+function mCan(){return !menu.hidden&&!$('menuMain').hidden&&!document.hidden&&!deckMode&&!meld&&!battle&&!dfc&&!fuse&&editIdx===null&&matchMedia('(min-width:820px)').matches}
+async function mRender(){
+ let c=null,q=MQSL;
+ for(let k=0;k<4&&!c;k++){
+  let r=await fetch('https://api.scryfall.com/cards/random?q='+encodeURIComponent(q),{headers:SCRYH});
+  if(!r.ok&&q!==MQ){q=MQ;r=await fetch('https://api.scryfall.com/cards/random?q='+encodeURIComponent(q),{headers:SCRYH})}
+  if(!r.ok)throw new Error('rnd');
+  const j=await r.json();if(isSL(j)){await sleep(150);continue}c=j}
+ if(!c)throw new Error('sl');
+ const u=(c.image_uris||{}).art_crop;if(!u||c.layout!=='normal')throw new Error('card');
+ await loadArtCanvas(u);
+ if(!mCan())return null;
+ let mi=mModeI++%MODES.length;if(/planeswalker/i.test(c.type_line||''))for(let g=0;g<MODES.length&&PRESETS[MODES[mi][0]];g++)mi=mModeI++%MODES.length;const S=clone(snap()),keep=[$('msg').textContent,$('upMsg').textContent,$('pxMsg').textContent,drop.textContent];let url=null,used=MODES[mi][0];
+ try{
+  if(await applyScry(c,{noBattle:true})){const o=$('artMode');o.value=MODES[mi][0];o.onchange();used=o.value;draw();url=$('c').toDataURL('image/jpeg',.9)}
+ }finally{restore(S);$('msg').textContent=keep[0];$('upMsg').textContent=keep[1];$('pxMsg').textContent=keep[2];drop.textContent=keep[3];draw()}
+ const lab=(MODES.find(m=>m[0]===used)||MODES[0])[1];
+ return url?{url,cap:c.name+' \u00b7 '+lab}:null;
+}
+let mTop='A';
+function mFlipTo(o){
+ const T=$(mTop==='A'?'mcA':'mcB'),N=$(mTop==='A'?'mcB':'mcA'),nImg=$(mTop==='A'?'mShowImg2':'mShowImg'),tf=T.querySelector('.mflip'),nf=N.querySelector('.mflip'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const dir=mDir=-mDir;
+ nImg.hidden=false;nImg.src=o.url;
+ (nImg.decode?nImg.decode():Promise.resolve()).catch(()=>{}).then(()=>{
+  const swap=()=>{T.getAnimations().forEach(a=>a.cancel());N.getAnimations().forEach(a=>a.cancel());T.style.transform='';T.style.zIndex='';T.classList.remove('top');N.classList.add('top');tf.style.transition='none';tf.style.transform='rotateY(180deg)';void tf.offsetWidth;tf.style.transition='';mTop=mTop==='A'?'B':'A'};
+  if(still){$('mCap').textContent=o.cap;nf.style.transition='none';nf.style.transform='rotateY(0deg)';void nf.offsetWidth;nf.style.transition='';swap();return}
+  T.style.zIndex=3;
+  T.animate([{transform:'translate(0,0) rotate(-4deg)'},{transform:'translate('+(dir*82)+'%,6%) rotate('+(dir*7)+'deg)',offset:.4},{transform:'translate(30px,30px) rotate(0deg)'}],{duration:900,easing:'ease-in-out',fill:'forwards'});
+  setTimeout(()=>{T.style.zIndex=0},340);
+  setTimeout(()=>{$('mCap').textContent=o.cap;nf.style.transform='rotateY(0deg)';N.animate([{transform:'rotate(-4deg) translateY(0) scale(1)'},{transform:'rotate(-4deg) translateY(-5%) scale(1.04)',offset:.5},{transform:'rotate(-4deg) translateY(0) scale(1)'}],{duration:850,easing:'ease-in-out'})},520);
+  setTimeout(swap,1500);
+ });
+}
+let mDir=1;
+async function mStart(){
+ if(mBusy)return;mBusy=true;let fails=0;mLastFlip=performance.now();
+ try{while(mCan()&&fails<3){
+  while(mCan()&&performance.now()-mLastFlip<6000)await sleep(300);
+  if(!mCan())break;
+  let o=null;try{o=await mRender()}catch(e){fails++;await sleep(10000);continue}
+  if(!o){await sleep(1000);continue}
+  fails=0;
+  while(mCan()&&performance.now()-mLastFlip<10000)await sleep(300);
+  if(!mCan())continue;
+  mLive=true;mFlipTo(o);mLastFlip=performance.now();
+ }}finally{mBusy=false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)mStart()});
+addEventListener('resize',()=>{if(mCan())mStart()});
+(function(){const t=$('mTilt'),box=document.querySelector('.mshow');if(!t)return;
+box.parentNode.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/(innerWidth/2),y=(e.clientY-(r.top+r.height/2))/(innerHeight/2);t.style.transform='rotateY('+(x*10).toFixed(1)+'deg) rotateX('+(-y*8).toFixed(1)+'deg) scale(1.03)'});
+box.parentNode.addEventListener('mouseleave',()=>{t.style.transform=''})})();
 let pendingOpen=null;
 async function refreshSaved(){
  const w=$('savedWrap'),l=$('savedList');let all=[];
- try{all=await dbAll()}catch(e){w.hidden=true;return}
- all.sort((a,b)=>b.updated-a.updated);l.textContent='';$('savedNote').textContent='';pendingOpen=null;w.hidden=!all.length;
+ try{all=await dbAll()}catch(e){w.hidden=true;mShowAuto();return}
+ all.sort((a,b)=>b.updated-a.updated);{const c0=all[0]&&all[0].cards&&all[0].cards[0],sr=c0&&c0.sides&&c0.sides[c0.side||0];if(sr&&!(c0.land&&c0.land[c0.side||0]))mShow(sr);else mShowAuto()}l.textContent='';$('savedNote').textContent='';pendingOpen=null;w.hidden=!all.length;
  all.forEach(r=>{
   const row=document.createElement('div'),b=document.createElement('button'),st=document.createElement('strong'),sp=document.createElement('span'),x=document.createElement('button');
   row.className='srow';b.type='button';b.className='bigbtn';st.textContent=r.name;
-  sp.textContent=(t=>t+(t===1?' card':' cards'))(r.cards.reduce((a,c)=>a+(c.qty||1),0))+' \u00b7 saved '+fmtTime(r.updated);b.append(st,sp);
+  sp.textContent=(t=>t+(t===1?' card':' cards'))(r.cards.reduce((a,c)=>a+(c.qty||1),0))+' \u00b7 saved '+fmtTime(r.updated);const tw=document.createElement('div');tw.append(st,sp);const c0=r.cards&&r.cards[0],src=c0&&c0.sides&&c0.sides[c0.side||0];if(src&&!(c0.land&&c0.land[c0.side||0])){const im=document.createElement('img');im.className='sthumb';im.alt='';im.src=src;b.append(im)}b.append(tw);
   b.onclick=()=>openSaved(r.id);
   x.type='button';x.className='btn';x.textContent='Delete';x.setAttribute('aria-label','Delete saved deck '+r.name);
   let armed=false;x.onclick=async()=>{
@@ -3368,7 +3512,7 @@ $('advFontAll').onclick=()=>{const f=$('advFontAllSel').value;scene.groups.forEa
 // ---- opening / closing ----
 const ADVPANELS=['typePanel','textPanel','artPanel','battlePanel','pwPanel','specPanel','adPanel'];let advMoved=[];
 function openAdv(){
- if(advOpen)return;advOpen=true;if(!adv)adv=newAdv();
+ if(advOpen)return;advOpen=true;if(!adv)adv=newAdv();if(adv._preset)adv._ed=1;
  advMoved=[];ADVPANELS.forEach(id=>{const e=$(id);if(e){advMoved.push({e,p:e.parentNode,n:e.nextSibling});$('advLeft').append(e)}});
  const row=document.querySelector('.cardrow');advMoved.push({e:row,p:row.parentNode,n:row.nextSibling});$('advStage').insertBefore(row,$('advOv'));
  $('tplBox').hidden=false;$('adv').hidden=false;syncBattle();appEl.inert=true;document.body.style.overflow='hidden';
@@ -3538,6 +3682,29 @@ const STY=(()=>{
   const T='rgba(0,0,0,0)';
   mk('Drive-in poster',{b:22,c:130,s:160,h:175},14,'#07090b',[T,'#f7f1e6',{tdx:-2,tdy:4,tsc:170}],'#ffd23f',['#e8527d','#ffffff',{rot:-2,tsc:105}],['rgba(6,22,26,.84)','#ffffff',{tsc:94}],[T,'#ffffff',{rot:-6,tsc:210,dx:-20,dy:-8}],
    [R('Cream rule',24,24,582,832,{lw:2,r:22,col:'#f7f1e6',alpha:60}),R('Drip 1',72,93,10,34,{fill:'#f7f1e6',r:5}),R('Drip 2',140,93,12,22,{fill:'#f7f1e6',r:6}),R('Drip 3',212,93,10,40,{fill:'#f7f1e6',r:5}),R('Drip 4',268,93,12,26,{fill:'#f7f1e6',r:6}),R('Drip 5',310,93,10,36,{fill:'#f7f1e6',r:5}),Object.assign(Tx('Tilted keywords','FLYING!\nTRAMPLE!\nPROTECTION\nFROM INSTANTS!',30,300,330,{size:40,color:'#ffd23f',align:'left',rot:-4,font:'Anton',bold:false}),{rect:{x:30,y:300,w:330,h:180},pcx:195,pcy:390})]);
+ }
+
+ {const bx=(fill,tcol,o)=>Object.assign({fill,fillc:fill,tcol,tcolc:tcol},o||{});
+  const mk2=(fx,nameB,typeB,textB,ptB,manaCol,art,custom,ring,rc)=>{const g={frame:{fx}};g['box:38,38']=nameB;g['box:38,494']=typeB;g['box:46,550']=textB;g['box:460,794']=ptB;g['sub:Mana cost']={tcol:manaCol,tcolc:manaCol};if(art)g.art=art;return {g,custom,order:[],ring,ringCol:rc}};
+  const arch=[{u:0,v:1,s:true},{u:0,v:.22,s:false},{u:.5,v:0,s:false},{u:1,v:.22,s:false},{u:1,v:1,s:true}];
+  PRESETS.tarot=(mk2({b:55,c:125,s:150,h:235},bx('#1b1646','#f0d98a',{font:'Cinzel'}),bx('#1b1646','#f0d98a'),bx('#f1e6c8','#241a3a'),bx('#1b1646','#f0d98a',{tsc:115}),'#f0d98a',
+   {rect:{x:92,y:98,w:446,h:390},shape:arch,r:150,bw:2.5},
+   [R('Gold outer',14,14,602,852,{lw:5,r:14,col:'#d4af37'}),R('Gold inner',26,26,578,828,{lw:1.5,r:8,col:'#f0d98a'}),Tx('Left star','✦',44,250,40,{size:26,color:'#d4af37'}),Tx('Right star','✦',546,250,40,{size:26,color:'#d4af37'}),Tx('Left moon','☾',44,330,40,{size:26,color:'#d4af37'}),Tx('Right sun','☀',546,330,40,{size:26,color:'#d4af37'}),Tx('Numeral','· XVII ·',215,836,200,{size:20,color:'#f0d98a'})],10,'#0e0a28'));
+  const ell=n=>{const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push({u:.5+.5*Math.cos(t),v:.5+.5*Math.sin(t),s:false})}return a};
+  const bolts=[];for(let i=0;i<12;i++){const t=i/12*Math.PI*2;bolts.push(R('Bolt '+i,315+Math.cos(t)*212-7,294+Math.sin(t)*200-7,14,14,{r:7,fill:'#c79a4a',lw:2,col:'#6b4a1a'}))}
+  PRESETS.porthole=(mk2({b:50,c:120,s:120,h:185},bx('#0a2a3a','#bff3ff',{font:'Cinzel'}),bx('#0a2a3a','#bff3ff'),bx('#0b3446','#e8fbff'),bx('#c79a4a','#2a1a05',{tsc:115}),'#bff3ff',
+   {rect:{x:108,y:96,w:414,h:396},shape:ell(16),r:200,bw:0},
+   [R('Brass ring',100,90,430,408,{lw:16,r:210,col:'#c79a4a'}),R('Ring inner',112,102,406,384,{lw:3,r:200,col:'#6b4a1a'}),...bolts,R('Bubble 1',40,420,22,22,{r:11,lw:2,col:'#bff3ff',alpha:70}),R('Bubble 2',62,380,14,14,{r:7,lw:2,col:'#bff3ff',alpha:60}),R('Bubble 3',570,150,18,18,{r:9,lw:2,col:'#bff3ff',alpha:70}),R('Bubble 4',552,190,10,10,{r:5,lw:2,col:'#bff3ff',alpha:60}),R('Outer',16,16,598,848,{lw:4,r:20,col:'#c79a4a'})],10,'#021822'));
+  PRESETS.deco=(mk2({b:50,c:110,s:100,h:42},{...bx('#0f0f12','#e8c872',{font:'Cinzel',tsc:100}),shape:[{u:.04,v:0,s:true},{u:.96,v:0,s:true},{u:1,v:.5,s:true},{u:.96,v:1,s:true},{u:.04,v:1,s:true},{u:0,v:.5,s:true}]},bx('#0f0f12','#e8c872'),bx('#17171c','#f3ead2'),bx('#e8c872','#0f0f12',{tsc:115}),'#e8c872',
+   {rect:{x:88,y:96,w:454,h:396},shape:[{u:0,v:1,s:true},{u:0,v:.12,s:true},{u:.08,v:.12,s:true},{u:.08,v:.05,s:true},{u:.16,v:.05,s:true},{u:.16,v:0,s:true},{u:.84,v:0,s:true},{u:.84,v:.05,s:true},{u:.92,v:.05,s:true},{u:.92,v:.12,s:true},{u:1,v:.12,s:true},{u:1,v:1,s:true}],bw:3},
+   [R('Gold 1',14,14,602,852,{lw:4,col:'#e8c872'}),R('Gold 2',24,24,582,832,{lw:1.5,col:'#e8c872',alpha:70}),R('Pillar L',40,110,22,370,{fill:'#e8c872',alpha:85}),R('Pillar R',568,110,22,370,{fill:'#e8c872',alpha:85}),R('Pillar L2',46,110,3,370,{fill:'#0f0f12'}),R('Pillar R2',574,110,3,370,{fill:'#0f0f12'}),R('Diamond',303,830,24,24,{fill:'#e8c872',rot:45}),R('Line L',90,842,190,2,{fill:'#e8c872'}),R('Line R',350,842,190,2,{fill:'#e8c872'})],8,'#08080a'));
+  const sh=a=>a.map(p=>({u:p[0],v:p[1],s:true}));
+  const pet=[];for(let q=0;q<26;q++)pet.push(R('Petal '+q,24+((q*127)%580),40+((q*211)%820),9,6,{r:3,fill:'#ffb6cf',alpha:80,rot:(q*47)%180}));
+  PRESETS.torii=(mk2({b:215,c:30,s:30,h:10},bx('#f9efe6','#2a1a1a',{font:'Cinzel',tsc:100,bw:2,bc:'#b3261e'}),bx('#f9efe6','#b3261e',{bw:2,bc:'#b3261e'}),bx('#fff8f0','#2a1a1a',{bw:2,bc:'#b3261e'}),bx('#b3261e','#fff8f0',{tsc:115}),'#2a1a1a',
+ {rect:{x:96,y:150,w:438,h:326},shape:sh([[0,1],[0,.1],[1,.1],[1,1]]),bw:3,bc:'#2a1a1a'},[R('Kasagi',70,94,490,22,{fill:'#b3261e',lw:2,col:'#2a1a1a',rot:0}),R('Shimaki',90,118,450,12,{fill:'#2a1a1a'}),R('Nuki',96,150,438,10,{fill:'#b3261e'}),R('Pillar L',112,118,26,370,{fill:'#b3261e',lw:2,col:'#2a1a1a'}),R('Pillar R',492,118,26,370,{fill:'#b3261e',lw:2,col:'#2a1a1a'}),...pet,R('Frame',14,14,602,852,{lw:2,col:'#b3261e'})],0,'#b3261e'));
+  const scan=[];for(let y=100;y<484;y+=8)scan.push(R('Scanline '+y,56,y,518,2,{fill:'#000',alpha:30}));
+  PRESETS.terminal=(mk2({b:22,c:140,s:0,h:0},bx('#02140a','#4dff88',{font:'Courier New'}),bx('#02140a','#4dff88',{font:'Courier New'}),bx('#02140a','#4dff88',{font:'Courier New'}),bx('#4dff88','#02140a',{font:'Courier New'}),'#4dff88',null,
+   [R('Green frame',18,18,594,844,{lw:2,r:0,col:'#4dff88'}),R('Art frame',52,96,526,388,{lw:2,col:'#4dff88'}),...scan,Tx('Prompt','C:\\> RUN CARD.EXE_',38,836,260,{size:15,color:'#4dff88',align:'left',font:'Courier New'}),Tx('Status','[ SYS OK ]',432,836,160,{size:15,color:'#4dff88',align:'right',font:'Courier New'})],10,'#000'));
  }
  return L;
 })();
@@ -3913,8 +4080,9 @@ function showUndo(text,fn){
  b.onclick=()=>{clearTimeout(_undoT);fn();$('msg').textContent='Restored.'};m.append(b);
  _undoT=setTimeout(()=>{if(m.contains(b))m.textContent=''},9000);
 }
-try{if(localStorage.getItem('cd-wn')!=='2026-12n')$('whatsNew').hidden=false}catch(e){$('whatsNew').hidden=false}
-$('wnOk').onclick=()=>{$('whatsNew').hidden=true;try{localStorage.setItem('cd-wn','2026-12n')}catch(e){}};
+try{if(localStorage.getItem('cd-wn')!=='2026-12zd')$('whatsNew').hidden=false}catch(e){$('whatsNew').hidden=false}
+$('wnMore').onclick=()=>{const w=$('whatsNew'),o=w.classList.toggle('open');$('wnMore').textContent=o?'Show less':'Show all';$('wnMore').setAttribute('aria-expanded',o?'true':'false')};
+$('wnOk').onclick=()=>{$('whatsNew').hidden=true;try{localStorage.setItem('cd-wn','2026-12zd')}catch(e){}};
 document.addEventListener('paste',e=>{
  const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.kind==='file'&&/^image\//.test(x.type));if(!it)return;
  if(!$('menu').hidden||!$('adv').hidden)return;const f=it.getAsFile();if(!f)return;e.preventDefault();load(f);$('upMsg').textContent='';$('msg').textContent='Pasted an image as the artwork.';
