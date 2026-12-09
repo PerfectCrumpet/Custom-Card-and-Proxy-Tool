@@ -1,21 +1,27 @@
 # Custom Card and Proxy Tool
 
-A single-page card designer (no build step, no dependencies). Everything lives in `index.html`; decks, fonts and settings are stored in the visitor's own browser.
+A free card designer and proxy printing tool for Magic-style cards. It runs entirely in your browser from a single page, with nothing to install and no account needed.
 
-## Put it online with GitHub Pages
-1. Create a new repository on GitHub and upload everything in this folder (keep `.github` and `.nojekyll`).
-2. In the repository go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow from the **Actions** tab). Your site appears at `https://<your-username>.github.io/<repo-name>/`.
+## What it does
 
-Alternative: in **Settings → Pages** choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and delete the `.github` folder.
+- **Design cards:** Normal, Planeswalker, Saga, Class, Level up, Battle, Adventure, Fuse, Equipment, Double-faced and Meld layouts, plus tokens, emblems and Planechase cards.
+- **Build decks:** Make a deck one card at a time, import a deck list, import cards from Scryfall, and save decks in your browser.
+- **Edit the details:** A mana cost builder, a rich text editor with mana symbols, a keyword helper, fonts (including your own uploads), and a card type and colour picker.
+- **Advanced editor:** Move, resize, rotate and mask any part of the card, add your own text, images and borders, draw freehand with a mirror option, and reshape boxes by dragging points. Includes ready-made example styles.
+- **Download and print:** JPEG or PNG downloads at 300, 600 or 1200 dpi, print sheets with bleed and cut marks, and PDF output.
 
-## Install as an app
-Open the site in Chrome, Edge or Safari and use **Install app** / **Add to Home Screen**. It then works offline.
+## Using it
 
-## Updating
-Replace `index.html` and push. If visitors don't see the change, bump the `C` version name in `sw.js` (for example `card-designer-v2`).
+Open the site and choose **New Card**, **New Deck** or **Import a Deck**. Press **?** on the keyboard to see the shortcuts.
 
-## Notes
-- Decks are saved per browser and device. Use the deck export to back them up or move them.
-- Scryfall import works from the hosted site because it runs in the visitor's browser.
-- Card names, text and art imported from Scryfall belong to their owners and Wizards of the Coast.
+## Your data
+
+Everything stays on your own device. Decks, fonts and settings are saved in your browser, so use the deck export to back them up or move them to another device.
+
+## Feedback
+
+Questions, ideas and bug reports are welcome in the **Discussions** tab of this repository.
+
+## Disclaimer
+
+This is an unofficial fan project. It is not affiliated with or endorsed by Wizards of the Coast. Card names, text and art imported from Scryfall belong to their owners. Please use proxies only for casual play and testing, not to pass off as real cards.
