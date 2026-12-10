@@ -476,7 +476,7 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
   <div class="mshow" aria-hidden="true"><div class="mtilt" id="mTilt"><div class="mdeck" id="mStack"><div class="mlay" style="--i:5"></div><div class="mlay" style="--i:4"></div><div class="mlay" style="--i:3"></div><div class="mlay" style="--i:2"></div><div class="mlay" style="--i:1"></div><div class="mc" id="mcB"><div class="mflip" style="transform:rotateY(180deg)"><div class="mface"><img id="mShowImg2" alt="" hidden></div><div class="mface back mbk"></div></div></div><div class="mc top" id="mcA"><div class="mflip"><div class="mface"><img id="mShowImg" alt="" hidden></div><div class="mface back mbk"></div></div></div></div></div><div class="mcap" id="mCap"></div></div>
   <div class="mright">
   <div class="mbrand">Custom Card and<br>Proxy Tool</div><div class="msub">A powerful, copyright-friendly proxy and custom card tool.</div>
-   <div id="whatsNew" hidden style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;line-height:1.5"><strong>What’s new</strong><ul style="margin:6px 0 8px;padding-left:20px"><li>New Art styles: Porthole, Art deco and Torii. The main menu card now shows them too, and can pull planeswalkers.</li><li>The main menu card now also shows Futureshifted, Tarot arch and Terminal.</li><li>Two new card styles in the Art style list: Tarot arch and Terminal. Pick one for an instant look, then fine-tune it in the Advanced editor.</li><li>Extended art now matches real cards: the artwork runs up behind the title bar and stops at the type line, with a solid rules box below.</li><li>New main menu: a random Scryfall card in a different frame style is dealt from a deck every 10 seconds, beside a Your decks list with thumbnails.</li><li>Deck button: a round button shows your card count and can be dragged anywhere. Press it for a side drawer with search, sort, filters and export, and drag thumbnails to reorder.</li><li>Mana cost builder: click the mana cost box to pick symbols and generic mana</li><li>Description editor: click the description box for bold, italic, underline, alignment, fonts (upload your own) and mana symbols</li><li>Keyword helper now sits beside Mana symbols in the editor</li><li>Layout picker: choose Planeswalker, Saga, Class, Level up, Equipment and more as tiles</li><li>Meld cards can use layouts on both halves and the melded back, in either stack orientation</li><li>Example styles in the Templates box, including a new Drive-in poster style, all made with the advanced editor. The Anton poster font is now built in</li><li>Advanced editor: new Draw tool with free draw, lines, boxes, circles and a mirror, so you only draw half a card</li><li>Advanced editor: add and drag points on any box or border to reshape it (cones, arches, notches), with a mirror option, now also on the artwork frame</li><li>Advanced editor: artwork upload, zoom, position and image tools now live on the right, on the Artwork item</li><li>Advanced editor: Duplicate button copies a border, box or image box onto a new layer. Each image box has its own picture</li><li>Advanced editor: new Mask section on every item (box, ellipse or your own shape, with invert)</li><li>Downloads: new Ultra (1200 dpi) quality for the sharpest prints</li><li>New Feedback button on this menu opens our GitHub Discussions, for ideas and bug reports</li><li>Press <b>?</b> to see the keyboard shortcuts</li></ul><button type="button" class="btn" id="wnOk" style="padding:4px 14px">Got it</button> <button type="button" class="btn" id="wnMore" style="padding:4px 14px" aria-expanded="false">Show all</button></div>
+   <div id="whatsNew" hidden style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px;line-height:1.5"><strong>What’s new</strong><ul style="margin:6px 0 8px;padding-left:20px"><li>Room cards stay upright while you edit and are turned sideways in the deck, downloads and printouts.</li><li>Room cards follow the real layout: a name bar for each door, a see-through shared type line and reminder bar, and a text box for each door. Use one image across both doors or one per door, with or without a gap.</li><li>Aftermath and Room can be fully edited in the Advanced editor.</li><li>The Scryfall search bar stays available on Fuse, Aftermath and Room cards, so you can search again and replace the card.</li><li>New card layouts Aftermath and Room, filled in when you import from Scryfall.</li><li>New frame options: colour indicator, devoid frame and legendary crown. Notes explain where they do not apply.</li><li>New Art styles: Porthole, Art deco and Torii, alongside Tarot arch and Terminal. The main menu card shows them too and can pull planeswalkers.</li><li>Extended art now matches real cards: the artwork runs up behind the title bar and stops at the type line.</li><li>New main menu: a random Scryfall card in a different frame style every 10 seconds, beside your decks with thumbnails.</li><li>Deck button: a draggable round button shows your card count and opens a drawer with search, sort, filters and export.</li></ul><button type="button" class="btn" id="wnOk" style="padding:4px 14px">Got it</button> <button type="button" class="btn" id="wnMore" style="padding:4px 14px" aria-expanded="false">Show all</button></div>
   <div class="mside">
    <button type="button" class="bigbtn" id="mNew"><strong>New Card</strong><span>Design a single card and download it as a JPEG.</span></button>
    <button type="button" class="bigbtn" id="mDeck"><strong>New Deck</strong><span>Name a deck, then build it one card at a time.</span></button>
@@ -599,6 +599,9 @@ select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);bor
     <label class="chk" id="fuseLbl" style="margin-top:12px"><input type="checkbox" id="fuseOn"> Fuse card</label>
     <div id="fuseBox" hidden style="margin-top:8px"><label for="fuseTxt" style="margin-top:0">Fuse text</label><input type="text" id="fuseTxt" maxlength="150" autocomplete="off"><p class="hint" style="text-align:left;margin:6px 0 0">A fuse card has two halves on one face. Use the Left and Right buttons beside the card to choose which half you are editing. Each half has its own colour, name, cost, art and text.</p>
      <div id="fuseOriW" hidden><label for="fuseOri">Card orientation</label><select id="fuseOri"><option value="ccw">Sideways, turned left (as printed)</option><option value="cw">Sideways, turned right</option><option value="up">Upright (landscape)</option></select></div></div>
+    <label class="chk" id="aftLbl" style="margin-top:12px"><input type="checkbox" id="aftOn"> Aftermath card</label>
+    <label class="chk" id="roomLbl" style="margin-top:12px"><input type="checkbox" id="roomOn"> Room card</label>
+    <div id="aftBox" hidden style="margin-top:8px"><p class="hint" style="text-align:left;margin:0 0 6px" id="aftHint"></p><div id="roomOptW" hidden><p class="hint" id="roomNote" hidden style="text-align:left;margin:0 0 6px"></p><label for="roomArtSel">Artwork</label><select id="roomArtSel"><option value="one">One image across both doors (uses the left door artwork)</option><option value="two">Separate image for each door</option></select><label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="roomGapOn"> Gap between the two images</label></div><div id="aftOriW"><label for="aftOri">Lower half is turned</label><select id="aftOri"><option value="ccw">To the left</option><option value="cw">To the right</option></select></div></div>
     <label class="chk" id="adLbl" style="margin-top:12px"><input type="checkbox" id="adOn"> Adventure</label>
     <label class="chk" id="eqLbl" hidden style="margin-top:12px"><input type="checkbox" id="eqOn"> Equipment</label>
     <label class="chk" id="futLbl" hidden style="display:none"><input type="checkbox" id="futOn"> Futureshifted frame</label>
@@ -632,6 +635,11 @@ Whenever Ember Warden attacks, it deals 1 damage to each opponent.
     <div id="colBox"><div class="row" style="margin-top:2px"><div><label for="colR">Rarity</label><select id="colR"><option value="">None</option><option value="C">Common</option><option value="U">Uncommon</option><option value="R">Rare</option><option value="M">Mythic</option></select></div><div><label for="colSet">Set code</label><input type="text" id="colSet" maxlength="5" autocomplete="off" placeholder="ABC"></div><div><label for="colNum">Number</label><input type="text" id="colNum" maxlength="9" autocomplete="off" placeholder="123/280"></div></div>
      <label class="chk"><input type="checkbox" id="colGem"> Show a rarity gem on the type line</label>
      <label class="chk"><input type="checkbox" id="colLine"> Show collector info at the bottom (number, rarity, set)</label></div>
+    <div id="foBox"><label style="margin-top:12px">Frame options</label>
+     <label class="chk"><input type="checkbox" id="foCi"> Colour indicator (a coloured dot before the type line)</label>
+     <div id="foCiRow" hidden style="display:flex;gap:8px;margin:4px 0 6px 28px"></div>
+     <label class="chk"><input type="checkbox" id="foDv"> Devoid frame (colourless frame, coloured card)</label>
+     <label class="chk"><input type="checkbox" id="foLg"> Legendary crown frame</label><p class="hint" id="foNote" hidden style="text-align:left;margin:6px 0 0">These options do not show on Futureshifted, battle, meld, Fuse, Aftermath or Room frames.</p></div>
   </div>
 
   <div class="panel" id="battlePanel" hidden><h2>Battle</h2>
@@ -746,7 +754,10 @@ function ifxFx(){return (IFX.b===100&&IFX.c===100&&IFX.s===100)?null:{b:IFX.b,c:
 const ptState={Land:false,'Cool Prof Card':false,'Emblems and Tokens':true};
 let ltype='Land',stype='';
 const defCost={White:'2W',Blue:'2U',Black:'2B',Red:'2R',Green:'2G',Colorless:'3',Artifact:'3',Land:''};let lastDef='2W';
-function syncOpts(){if((type===TRKN||type===TKN||type===PLN)&&$('pxOn').checked)setProxy(false);$('pxLbl').hidden=$('pxBar').hidden=type===TRKN||type===TKN||type===PLN||fuse||$('futOn').checked;$('pt').disabled=!$('ptOn').checked;$('cost').disabled=type==='Land'||type===TKN;$('cost').parentElement.hidden=type===TKN||type===PLN;$('tkOpts').hidden=type!==TKN;$('plOpts').hidden=type!==PLN;$('plChaosW').hidden=$('plKind').value==='h';const em=tkEmb()||type===PLN;$('pt').parentElement.hidden=em;$('tkColW').hidden=em;$('tkLegW').hidden=em}
+
+function foSync(){const row=$('foCiRow'),v=row.dataset.v||'';row.hidden=!$('foCi').checked;[...row.children].forEach(b=>b.setAttribute('aria-pressed',v.includes(b.dataset.k)?'true':'false'));$('foBox').hidden=type===PLN||type===TRKN||tkEmb();$('foNote').hidden=!(meld||fuse||battle||$('futOn').checked);roomNote()}
+
+function syncOpts(){if((type===TRKN||type===TKN||type===PLN)&&$('pxOn').checked)setProxy(false);$('pxLbl').hidden=$('pxBar').hidden=type===TRKN||type===TKN||type===PLN||$('futOn').checked;$('pt').disabled=!$('ptOn').checked;$('cost').disabled=type==='Land'||type===TKN;$('cost').parentElement.hidden=type===TKN||type===PLN;$('tkOpts').hidden=type!==TKN;$('plOpts').hidden=type!==PLN;$('plChaosW').hidden=$('plKind').value==='h';const em=tkEmb()||type===PLN;$('pt').parentElement.hidden=em;$('tkColW').hidden=em;$('tkLegW').hidden=em;foSync()}
 const $=id=>document.getElementById(id);
 const TAPW=(()=>{try{return matchMedia('(pointer: coarse)').matches?'Tap':'Click'}catch(e){return 'Tap'}})();document.querySelectorAll('.tapw').forEach(e=>e.textContent=TAPW);
 const cv=$('c');let ctx=cv.getContext('2d');
@@ -808,7 +819,46 @@ function hg(x,w,cols){if(cols.length===1)cols=[cols[0],cols[0]];const g=ctx.crea
 function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,'0')).join('')}
 function tkEmb(){return type===TKN&&$('tkKind').value==='e'}
 function bname(){return type===TKN?$('tkCol').value:type}
-function effT(){if(tkEmb())return EMB;const bn=bname(),b=TYPES[bn];if(type===TRKN||!$('multi').checked||mcSel.size<(bn==='Artifact'?1:2))return b;const c=MCN.filter(k=>mcSel.has(k)),ar=bn==='Artifact',m=(g,col)=>ar?mix(g,col,.5):col;return Object.assign({},b,{mcf:c.map(k=>m(b.f[0],TYPES[k].f[0])),mcp:c.map(k=>m(b.p,TYPES[k].p)),f:[m(b.f[0],TYPES[c[0]].f[0]),m(b.f[1],TYPES[c[c.length-1]].f[1])]})}
+function effT(){const T=effT0();return dvOn()?dvT(T):T}
+function effT0(){if(tkEmb())return EMB;const bn=bname(),b=TYPES[bn];if(type===TRKN||!$('multi').checked||mcSel.size<(bn==='Artifact'?1:2))return b;const c=MCN.filter(k=>mcSel.has(k)),ar=bn==='Artifact',m=(g,col)=>ar?mix(g,col,.5):col;return Object.assign({},b,{mcf:c.map(k=>m(b.f[0],TYPES[k].f[0])),mcp:c.map(k=>m(b.p,TYPES[k].p)),f:[m(b.f[0],TYPES[c[0]].f[0]),m(b.f[1],TYPES[c[c.length-1]].f[1])]})}
+
+// ---- frame options: colour indicator, devoid, legendary crown ----
+const CIC={W:'#f4efdc',U:'#3a9dd5',B:'#3b373d',R:'#d46a47',G:'#5b9660'},CIN={W:'white',U:'blue',B:'black',R:'red',G:'green'};
+function dvOn(){return $('foDv').checked&&type!==TRKN&&type!==PLN&&!tkEmb()}
+function dvT(T){const t=T.mcf?T.mcf[0]:T.f[0],n=c=>mix('#d6d4d0',c,.3);
+ const o=Object.assign({},T,{f:[mix('#8f8d89',t,.22),mix('#53504e',t,.22)],mcf:null,h:'rgba(255,255,255,.28)',p:n(T.p),t:T.t?n(T.t):undefined,q:T.q?n(T.q):undefined});
+ if(T.mcp)o.mcp=T.mcp.map(n);return o}
+function ciVal(){return $('foCiRow').dataset.v||''}
+function ciOn(){return $('foCi').checked&&!!ciVal()}
+function ciShift(){return ciOn()?34:0}
+function ciDraw(cx,cy,r){
+ if(!ciOn())return;const cs=[...ciVal()].filter(k=>CIC[k]);if(!cs.length)return;
+ ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=4*S/2;ctx.shadowOffsetY=S;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle='#111';ctx.fill();ctx.restore();
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,r-1.6,0,7);ctx.clip();
+ const n=cs.length;cs.forEach((k,i)=>{ctx.beginPath();ctx.moveTo(cx,cy);if(n===1)ctx.arc(cx,cy,r,0,7);else{const a0=-Math.PI/2+i*2*Math.PI/n+(n===2?Math.PI/2*0:0),a1=-Math.PI/2+(i+1)*2*Math.PI/n;ctx.arc(cx,cy,r+2,a0,a1)}ctx.closePath();ctx.fillStyle=CIC[k];ctx.fill()});
+ const g=ctx.createLinearGradient(cx,cy-r,cx,cy+r);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.2)');ctx.fillStyle=g;ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.restore();
+ if(n>1){ctx.save();ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1;cs.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*(r-1.5),cy+Math.sin(a)*(r-1.5));ctx.stroke()});ctx.restore()}
+ ctx.beginPath();ctx.arc(cx,cy,r-.8,0,7);ctx.lineWidth=1.6;ctx.strokeStyle='#050505';ctx.stroke();
+}
+function lgOn(){return $('foLg').checked&&type!==PLN&&type!==TRKN&&!tkEmb()}
+function crownDraw(T,x0,w){
+ if(!lgOn())return;x0=x0==null?22:x0;w=w==null?W-44:w;const cx=x0+w/2,top=3,base=30;
+ const col=(a,b)=>{const g=ctx.createLinearGradient(0,top,0,100);const c0=T.mcf?T.mcf[0]:T.f[0],c1=T.mcf?T.mcf[T.mcf.length-1]:T.f[1];g.addColorStop(0,mix(mix(c0,'#f6e7a8',.7),'#ffffff',.1));g.addColorStop(.35,mix(c0,'#e3cb78',.55));g.addColorStop(1,mix(c1,'#b99a48',.35));return g};
+ ctx.save();
+ // raised plate behind the title bar
+ ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=8*S/2;ctx.shadowOffsetY=S;
+ ctx.beginPath();ctx.moveTo(x0+4,100);ctx.lineTo(x0+4,base+10);ctx.quadraticCurveTo(x0+4,base-2,x0+22,base-2);
+ const pk=[[-248,base-2],[-214,18],[-184,26],[-150,12],[-118,24],[-86,10],[-54,22],[-26,8],[0,top],[26,8],[54,22],[86,10],[118,24],[150,12],[184,26],[214,18],[248,base-2]];
+ pk.forEach(([dx,y],i)=>{if(i===0)ctx.lineTo(cx+dx,y);else ctx.lineTo(cx+dx,y)});
+ ctx.lineTo(x0+w-22,base-2);ctx.quadraticCurveTo(x0+w-4,base-2,x0+w-4,base+10);ctx.lineTo(x0+w-4,100);ctx.closePath();
+ ctx.fillStyle=col();ctx.fill();ctx.restore();
+ ctx.save();ctx.lineJoin='round';ctx.lineWidth=2.6;ctx.strokeStyle='#000';ctx.stroke();
+ ctx.lineWidth=1.4;ctx.strokeStyle='rgba(255,246,206,.75)';ctx.translate(0,2.4);ctx.stroke();ctx.restore();
+ ctx.save();ctx.beginPath();ctx.moveTo(x0+4,100);ctx.lineTo(x0+4,base+10);ctx.quadraticCurveTo(x0+4,base-2,x0+22,base-2);pk.forEach(([dx,y])=>ctx.lineTo(cx+dx,y));ctx.lineTo(x0+w-22,base-2);ctx.quadraticCurveTo(x0+w-4,base-2,x0+w-4,base+10);ctx.lineTo(x0+w-4,100);ctx.closePath();ctx.clip();
+ ctx.globalAlpha=.9;ctx.fillStyle=ctx.createPattern(noise,'repeat');ctx.fillRect(x0,top-4,w,110);ctx.restore();
+ // small jewels on the peaks
+ [[0,top+10],[-86,16],[86,16],[-150,18],[150,18]].forEach(([dx,y])=>{ctx.beginPath();ctx.arc(cx+dx,y+2,3.4,0,7);ctx.fillStyle='#14110d';ctx.fill();ctx.beginPath();ctx.arc(cx+dx-.8,y+1.2,1.3,0,7);ctx.fillStyle='rgba(255,246,206,.9)';ctx.fill()});
+}
 let adv=null,advOpen=false,REC=null,scene=null,BARW=1,ARTW=1,ARTFX=null;
 let spec='',specSaved='',specDescSaved='';const specTC={lv:'Creature \u2014 Wizard',cl:'Enchantment \u2014 Class',sg:'Enchantment \u2014 Saga'},specDC={sg:'(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)',lv:'Level up {1}{U}\n({1}{U}: Put a level counter on this. Level up only as a sorcery.)',cl:'(Gain the next level as a sorcery to add its ability.)\nYou have no maximum hand size.'};
 const LVD=[['2-3','2/4','Whenever you cast an instant or sorcery spell, copy that spell. You may choose new targets for the copy.'],['4+','2/5','Whenever you cast an instant or sorcery spell, copy that spell twice. You may choose new targets for the copies.'],['','','']],SGD=[['I','Create a 1/1 white Spirit creature token with flying.'],['II','Put a +1/+1 counter on each creature you control.'],['III','Draw two cards.'],['','']],CLD=[['2U','When this Class becomes level 2, draw two cards.'],['4U','Whenever you draw a card, put a +1/+1 counter on target creature you control.']];
@@ -927,8 +977,8 @@ function drawFA(T){
  let size=28,lines,lh;
  do{ctx.font=F(400,size);lines=wrap(symText($('desc').value),mw);lh=size*1.2;size--}while(lines.length*lh>200&&size>11);
  const f=size+1,eq=isEquip(),top=bottom-(lines.length+(eq?1.15:0))*lh;
- let ts=24;const tl=$('type').value;do{ctx.font=F(600,ts);ts--}while(ctx.measureText(tl).width>mw&&ts>11);
- put(tl,L,top-14);
+ let ts=24;const tl=$('type').value;do{ctx.font=F(600,ts);ts--}while(ctx.measureText(tl).width>mw-ciShift()&&ts>11);
+ put(tl,L+ciShift(),top-14);ciDraw(L+12,top-22,12);
  ctx.font=F(400,f);let y=top+lh*.78;lines.forEach(l=>{put(l,L,y);y+=lh});
  if(eq){y+=lh*.15;equipLine(L,y,f,true)}
  const pt=$('ptOn').checked?$('pt').value.trim():'';
@@ -959,7 +1009,7 @@ function drawArt(T,A,bev,src){
  }
 }
 function drawBase(){
- setOrient();if(isMB()){drawMeldBack();return}if(isBV()){drawBattle();return}if(fuse){drawFuse();return}if(type===PLN){drawPlane();return}if(futActive()){drawFuture();return}
+ setOrient();if(isMB()){drawMeldBack();return}if(isBV()){drawBattle();return}if(fuse){if(fuseKind==='fuse')drawFuse();else if(fuseKind==='room')drawRoom();else drawAftSheet();return}if(type===PLN){drawPlane();return}if(futActive()){drawFuture();return}
  const T=effT(),pw=isPW();
  let mode=artMode;if(mode==='fullart'&&(pw||spec||isAd()))mode='full';ART=ARTS[mode];const A=ART;
  ctx.setTransform(S,0,0,S,0,0);
@@ -980,7 +1030,7 @@ function drawBase(){
  if(spec==='sg'){drawSaga(T);return}
  if(mode!=='normal')drawArt(T,A,false);
  // title bar
- ctx.globalAlpha=mode==='full'?.8:1;if(T.e||T.s)BOW=4;bar(38,38,W-76,52,14,T);BOW=0;ctx.globalAlpha=1;
+ crownDraw(T);ctx.globalAlpha=mode==='full'?.8:1;if(T.e||T.s)BOW=4;bar(38,38,W-76,52,14,T);BOW=0;ctx.globalAlpha=1;
  const left=type==='Land'||type===TKN?W-50:mana($('cost').value,W-50,64);
  ctx.fillStyle='#14110d';ctx.textBaseline='alphabetic';
  let fs=27;const name=$('name').value,dI=dfcIcon(),nx=dI?92:56;
@@ -992,8 +1042,8 @@ function drawBase(){
  // type bar
  ctx.globalAlpha=mode==='full'?.78:1;if(T.e||T.s)BOW=3;bar(38,494,W-76,46,14,T);BOW=0;ctx.globalAlpha=1;
  ctx.fillStyle='#14110d';let ts=23;const tl=$('type').value;
- do{ctx.font='700 '+ts+'px '+FAM('box:38,494','Cinzel')+',Georgia,serif';ts--}while(ctx.measureText(tl).width>W-130&&ts>11);
- ctx.fillText(tl,56,523);
+ do{ctx.font='700 '+ts+'px '+FAM('box:38,494','Cinzel')+',Georgia,serif';ts--}while(ctx.measureText(tl).width>W-130-ciShift()&&ts>11);
+ ctx.fillText(tl,56+ciShift(),523);ciDraw(69,517,12);
  drawGem(W-62,517,10);
 
  // rules box
@@ -1073,9 +1123,9 @@ drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.clic
 file.onchange=()=>{load(file.files[0]);file.value=''};
 function fuseDropText(){
  const d2=$('drop2');d2.hidden=!fuse;if(!fuse)return;
- const mine=face==='front'?'left':'right',oth=face==='front'?'right':'left',q=faces[face==='front'?'back':'front'];
- drop.textContent=(userImg?'Replace the ':'Upload the ')+mine+' half artwork \u2014 '+TAPW.toLowerCase()+' here or drop an image';
- d2.textContent=(q&&q.userImg?'Replace the ':'Upload the ')+oth+' half artwork \u2014 '+TAPW.toLowerCase()+' here or drop an image';
+ const nA=fuseKind==='aft',mine=face==='front'?(nA?'top':'left'):(nA?'bottom':'right'),oth=face==='front'?(nA?'bottom':'right'):(nA?'top':'left'),q=faces[face==='front'?'back':'front'],hw=fuseKind==='room'?' door':' half';
+ drop.textContent=(userImg?'Replace the ':'Upload the ')+mine+hw+' artwork \u2014 '+TAPW.toLowerCase()+' here or drop an image';
+ d2.textContent=(q&&q.userImg?'Replace the ':'Upload the ')+oth+hw+' artwork \u2014 '+TAPW.toLowerCase()+' here or drop an image';
 }
 $('file2').onchange=()=>{load($('file2').files[0],true);$('file2').value=''};
 $('drop2').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file2').click()}};
@@ -1119,7 +1169,7 @@ $('dl').onclick=async()=>{
  const m=$('msg');m.textContent='';
  const opt=await askDl(false);if(!opt)return;opt.deck=false;
  const nm0=($('name').value.trim()||'card').replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-');
- if(opt.fmt==='cut'){const ls=isBV()||(fuse&&cv.width>cv.height)||type===PLN;let sz=ls?[88,63]:[63,88];if(type===PLN&&$('plSize').value!=='n')sz=[127,88.9];await deliverCut([sz],opt,nm0,m);return}
+ if(opt.fmt==='cut'){const ls=isBV()||(fuse&&fuseKind!=='room'&&cv.width>cv.height)||type===PLN;let sz=ls?[88,63]:[63,88];if(type===PLN&&$('plSize').value!=='n')sz=[127,88.9];await deliverCut([sz],opt,nm0,m);return}
  OUTFMT=(opt.fmt==='png'||(opt.fmt==='zip'&&opt.zipType==='png'))?'png':'jpg';
  const files=[],nm=($('name').value.trim()||'card').replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-');
  setQuality(opt.q);
@@ -1176,13 +1226,14 @@ const faces={front:null,back:null},F5=['name','cost','pt','type','desc','artist'
 function isBV(){return battle&&!dfc&&face==='front'}
 // ---- Fuse cards: two halves (front = left, back = right), drawn side by side and normally shown turned sideways ----
 const FUSEDEF='Fuse (You may cast one or both halves of this card from your hand.)';
-let fuse=false,fuseTxt=FUSEDEF,fuseOri='ccw';
-function fuseLand(){return fuse&&(fuseOri==='up'||advOpen)}
+let fuse=false,fuseTxt=FUSEDEF,fuseOri='ccw',fuseKind='fuse';
+function fuseLand(){return fuse&&((fuseKind==='fuse'&&(fuseOri==='up'||advOpen))||fuseKind==='room')}
 function fuseHalf(h){
- if(h===face)return {live:true,type,multi:$('multi').checked,sel:[...mcSel],img,userImg,zoom,ox,oy,f:F5.map(k=>$(k).value)};
- const q=faces[h]||BACKDEF;return {live:false,type:q.type,multi:q.multi,sel:q.mcSel||[],img:q.img,userImg:q.userImg,zoom:q.zoom,ox:q.ox,oy:q.oy,f:q.v.f};
+ if(h===face)return {live:true,dv:$('foDv').checked,type,multi:$('multi').checked,sel:[...mcSel],img,userImg,zoom,ox,oy,f:F5.map(k=>$(k).value)};
+ const q=faces[h]||BACKDEF;return {live:false,dv:!!(q.fo&&q.fo[2]),type:q.type,multi:q.multi,sel:q.mcSel||[],img:q.img,userImg:q.userImg,zoom:q.zoom,ox:q.ox,oy:q.oy,f:q.v.f};
 }
-function effTH(d){
+function effTH(d){const T=effTH0(d);return d.dv?dvT(T):T}
+function effTH0(d){
  const b=TYPES[d.type]||TYPES.Colorless;if(!d.multi||d.sel.length<(d.type==='Artifact'?1:2))return b;
  const c=MCN.filter(k=>d.sel.includes(k)),ar=d.type==='Artifact',m=(g,col)=>ar?mix(g,col,.5):col;
  return Object.assign({},b,{mcf:c.map(k=>m(b.f[0],TYPES[k].f[0])),mcp:c.map(k=>m(b.p,TYPES[k].p)),f:[m(b.f[0],TYPES[c[0]].f[0]),m(b.f[1],TYPES[c[c.length-1]].f[1])]});
@@ -1269,8 +1320,8 @@ function drawFuture(){
  sub('Type line',{x:40,y:494,w:W-80,h:46},()=>{
   flPanel(40,494,W-80,46,T,14,14,.74);
   ctx.fillStyle=lt;let ts=23;const tl=$('type').value;
-  do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>W-150&&ts>11);
-  ctx.fillText(tl,62,525);drawGem(W-64,518,10);
+  do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>W-150-ciShift()&&ts>11);
+  ctx.fillText(tl,62+ciShift(),525);ciDraw(75,518,12);drawGem(W-64,518,10);
  });
  // rules
  const B={x:40,y:548,w:W-80,h:238};
@@ -1314,8 +1365,8 @@ function drawRetro(){
  sub('Type line',{x:38,y:494,w:W-76,h:46},()=>{
   if(!o93)plate(38,496,W-76,42,12);
   ctx.fillStyle=o93?ink:dark;let ts=o93?26:24;const tl=$('type').value;
-  do{ctx.font='700 '+ts+'px "EB Garamond",Georgia,serif';ts--}while(ctx.measureText(tl).width>W-150&&ts>11);
-  ctx.fillText(tl,o93?50:56,525);drawGem(W-62,518,10);
+  do{ctx.font='700 '+ts+'px "EB Garamond",Georgia,serif';ts--}while(ctx.measureText(tl).width>W-150-ciShift()&&ts>11);
+  ctx.fillText(tl,(o93?50:56)+ciShift(),525);ciDraw((o93?50:56)+13,518,12);drawGem(W-62,518,10);
  });
  const B={x:44,y:552,w:W-88,h:230},eq=isEquip();
  sub('Rules box',B,()=>{
@@ -1390,28 +1441,131 @@ function drawFuse(){
   else{ctx.font=f2(z+1);ctx.fillText(ft,58,582)}
  }
 }
+
+// ---- Aftermath (upright top half, lower half turned) and Room (two doors side by side, landscape) ----
+// Everything is drawn in plain card coordinates so the Advanced editor can edit every part.
+// Aftermath is laid out on a tall "sheet" (top half, then the lower half upright); fuseFinish() turns the lower half into place.
+const AFTH=1064,AFT_LX=106,AFT_LY=456;
+function halfPanel(d,T,ox,oy,w,h,k,lowerHalf){
+ const RF=(wt,z)=>wt+' '+z+'px "EB Garamond",Georgia,serif',room=k==='room',pad=room?14:16,topH=(k==='aft'&&!lowerHalf);
+ const nameH=topH?36:46,typeH=topH?30:38,res=24,gap=8;
+ const rem=h-14-nameH-gap-gap-typeH-6-res,frac=room?.4:(lowerHalf?.56:.42),artH=Math.round(rem*frac),boxH=rem-artH;
+ const bw=w-pad*2,bx=ox+pad;
+ if(T.e||T.s)BOW=4;bar(bx,oy+14,bw,nameH,12,T);BOW=0;
+ const left=mana(d.f[1],bx+bw-6,oy+14+nameH/2);
+ ctx.fillStyle='#14110d';ctx.textBaseline='alphabetic';
+ let fs=26;const nm=d.f[0];
+ do{ctx.font='700 '+fs+'px Cinzel,Georgia,serif';fs--}while(ctx.measureText(nm).width>left-(bx+14)-8&&fs>9);
+ ctx.fillText(nm,bx+14,oy+14+nameH/2+fs*.36+4);
+ const A={x:bx+6,y:oy+14+nameH+gap,w:bw-12,h:artH};ART={...A};
+ drawArt(T,A,true,d.live?null:{img:d.img,userImg:d.userImg,zoom:d.zoom,ox:d.ox,oy:d.oy});
+ const ty=A.y+A.h+gap;if(T.e||T.s)BOW=3;bar(bx,ty,bw,typeH,12,T);BOW=0;
+ ctx.fillStyle='#14110d';let ts=19;const tl=d.f[3];
+ do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>bw-30&&ts>8);
+ ctx.fillText(tl,bx+14,ty+typeH/2+ts*.36+4);
+ const B={x:bx,y:ty+typeH+6,w:bw,h:boxH};bar(B.x,B.y,B.w,B.h,8,T,T.t);
+ const ip=16,mw=B.w-ip*2,mh=B.h-ip*1.4;let size=room?24:24,lines,lh;
+ do{ctx.font=RF(400,size);lines=wrap(symText(d.f[4]),mw);lh=size*1.2;size--}while(lines.length*lh>mh&&size>9);
+ let y=B.y+B.h/2-lines.length*lh/2+lh*.78,ital=false;ctx.fillStyle='#14110d';
+ lines.forEach((l,i)=>{if(i===0||lines[i-1]==='')ital=/^[“"‘']/.test(stripMk(l));ctx.font=(ital?'italic ':'')+RF(400,size+1);drawRich(l,B.x+ip,y);y+=lh});
+ fuseArtist(T,bx+6,oy+h-9,d.f[5]);
+}
+function splitBackdrop(T2,RG,FW,FH){
+ ctx.fillStyle='#0c0b0a';ctx.fillRect(0,0,FW,FH);
+ RG.forEach((r,i)=>{const T=T2[i];ctx.save();rr(r.x,r.y,r.w,r.h,i===0?0:0);ctx.clip();ctx.fillStyle=T.mcf?hg(r.x,r.w,T.mcf):(()=>{const g=ctx.createLinearGradient(0,r.y,0,r.y+r.h);g.addColorStop(0,T.f[0]);g.addColorStop(1,T.f[1]);return g})();ctx.fillRect(r.x,r.y,r.w,r.h);tex(r.x,r.y,r.w,r.h,0,1);ctx.restore()});
+}
+let roomArt='one',roomGap=false;
+function roomNote(){const n=$('roomNote');if(!n)return;const on=fuse&&fuseKind==='room'&&face==='back';let t='';if(on)t=(roomArt==='one'?'The shared image and the type line come from the left door. ':'The type line comes from the left door. ')+'Switch to the left door to change them.';n.textContent=t;n.hidden=!t}
+const ROOMREM='(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)';
+function drawRoom(){
+ const FW=880,FH=630;ctx.setTransform(S,0,0,S,0,0);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.globalAlpha=1;
+ const H2=[fuseHalf('front'),fuseHalf('back')],T2=H2.map(effTH),RF=(wt,z)=>wt+' '+z+'px "EB Garamond",Georgia,serif';
+ rr(0,0,FW,FH,30);ctx.fillStyle='#0c0b0a';ctx.fill();
+ const X0=26,XW=FW-52,HW=(XW-8)/2,xs=[X0,X0+HW+8],TY=26,TH=46,AY=TY+TH+4,AH=296,TYL=AY+AH+4,TLH=34,RY=TYL+TLH+2,RH=46,BY=RY+RH+6,BH=FH-26-BY;
+ // art
+ const AFULL=RY+RH-AY,A=roomArt==='one'?{x:X0,y:AY,w:XW,h:AFULL}:null,gp=roomGap?10:0;
+ const imgOf=d=>d.live?null:{img:d.img,userImg:d.userImg,zoom:d.zoom,ox:d.ox,oy:d.oy};
+ if(A){ART={...A};drawArt(T2[0],A,true,imgOf(H2[0]));if(gp){ctx.fillStyle='#0c0b0a';ctx.fillRect(FW/2-gp/2,AY,gp,AFULL)}}
+ else{[0,1].forEach(i=>{const w=HW-gp/2,x=i?FW/2+gp/2:X0,B={x,y:AY,w:0,h:AFULL};B.w=(FW/2-gp/2)-X0;if(i){B.x=FW/2+gp/2;B.w=X0+XW-B.x}ART={...B};drawArt(T2[i],B,true,imgOf(H2[i]))})}
+ // title bars
+ H2.forEach((d,i)=>{const T=T2[i],x=xs[i],w=HW;if(T.e||T.s)BOW=4;bar(x,TY,w,TH,12,T);BOW=0;
+  const left=mana(d.f[1],x+w-6,TY+TH/2);ctx.fillStyle='#14110d';let fs=26;const nm=d.f[0];
+  do{ctx.font='700 '+fs+'px Cinzel,Georgia,serif';fs--}while(ctx.measureText(nm).width>left-(x+14)-8&&fs>9);
+  ctx.fillText(nm,x+14,TY+TH/2+fs*.36+4)});
+ // shared type line and reminder bar: translucent so the artwork shows through, as on printed Room cards
+ {const T0={...T2[0],mcp:null,e:'#000',h:'rgba(255,255,255,.18)'},d=H2[0];bar(X0,TYL,XW,TLH,10,T0,'rgba(12,11,10,.68)');
+  ctx.fillStyle='#f3efe4';let ts=20;const tl=d.f[3];
+  do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>XW-30&&ts>8);ctx.fillText(tl,X0+16,TYL+TLH/2+ts*.36+4);
+  bar(X0,RY,XW,RH,10,T0,'rgba(12,11,10,.68)');
+  ctx.fillStyle='#f3efe4';ctx.textAlign='center';let z=19,ls;do{ctx.font='italic 400 '+z+'px "EB Garamond",Georgia,serif';ls=wrap(ROOMREM,XW-30);z--}while(ls.length*z*1.18>RH-6&&z>9);
+  ls.forEach((l,i)=>ctx.fillText(l,FW/2,RY+RH/2-(ls.length-1)*z*.6+i*z*1.2+z*.3));ctx.textAlign='left'}
+ // text boxes
+ H2.forEach((d,i)=>{const T=T2[i],x=xs[i],w=HW,B={x,y:BY,w,h:BH};bar(B.x,B.y,B.w,B.h,8,T,T.t);
+  const ip=16,mw=w-ip*2,mh=BH-ip*1.2;let size=24,lines,lh;
+  do{ctx.font=RF(400,size);lines=wrap(symText(d.f[4]),mw);lh=size*1.2;size--}while(lines.length*lh>mh&&size>9);
+  let y=B.y+BH/2-lines.length*lh/2+lh*.78,ital=false;ctx.fillStyle='#14110d';
+  lines.forEach((l,k)=>{if(k===0||lines[k-1]==='')ital=/^[“"‘']/.test(stripMk(l));ctx.font=(ital?'italic ':'')+RF(400,size+1);drawRich(l,x+ip,y);y+=lh});
+  fuseArtist(T,x+8,FH-8,d.f[5])});
+}
+function drawAftSheet(){
+ const FW=W,FH=AFTH;ctx.setTransform(S,0,0,S,0,0);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.globalAlpha=1;
+ const H2=[fuseHalf('front'),fuseHalf('back')],T2=H2.map(effTH),RG=[{x:22,y:22,w:586,h:418},{x:AFT_LX,y:AFT_LY,w:418,h:586}];
+ splitBackdrop(T2,RG,FW,FH);
+ [RG[0],RG[1]].forEach(r=>{rr(r.x,r.y,r.w,r.h,6);ctx.lineWidth=2;ctx.strokeStyle='#000';ctx.stroke()});
+ if(advOpen){ctx.fillStyle='#8f8a7a';ctx.font='italic 400 13px "EB Garamond",Georgia,serif';ctx.textAlign='center';
+ ctx.fillText('The lower half is shown upright here. It is turned into place on the finished card.',FW/2,AFT_LY-4);ctx.textAlign='left'}
+ halfPanel(H2[0],T2[0],RG[0].x,RG[0].y,RG[0].w,RG[0].h,'aft',false);
+ halfPanel(H2[1],T2[1],RG[1].x,RG[1].y,RG[1].w,RG[1].h,'aft',true);
+}
+function LAFTY(){return 5}
+function aftCompose(){
+ const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;t.getContext('2d').drawImage(cv,0,0);
+ const k=cv.width/W;cv.width=Math.round(W*k);cv.height=Math.round(880*k);
+ ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,W,880);ctx.fillStyle='#0c0b0a';rr(0,0,W,880,30);ctx.fill();
+ ctx.save();rr(22,22,W-44,H-44,18);ctx.clip();
+ ctx.drawImage(t,22*k,22*k,586*k,418*k,22,22,586,418);
+ ctx.save();
+ if(fuseOri==='cw'){ctx.translate(22+586,440);ctx.rotate(Math.PI/2)}else{ctx.translate(22,858);ctx.rotate(-Math.PI/2)}
+ ctx.drawImage(t,AFT_LX*k,AFT_LY*k,418*k,586*k,0,0,418,586);ctx.restore();
+ ctx.beginPath();ctx.moveTo(22,440);ctx.lineTo(W-22,440);ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.stroke();ctx.restore();
+ rr(22,22,W-44,H-44,18);ctx.lineWidth=2;ctx.strokeStyle='#000';ctx.stroke();
+ rr(26,26,W-52,H-52,15);ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,255,255,.3)';ctx.stroke();
+ ctx.setTransform(S,0,0,S,0,0);
+}
+function outSrc(){if(!(fuse&&fuseKind==='room')||cv.width<=cv.height)return cv;const t=document.createElement('canvas');t.width=cv.height;t.height=cv.width;const x=t.getContext('2d');x.translate(0,cv.width);x.rotate(-Math.PI/2);x.drawImage(cv,0,0);return t}
 function fuseFinish(){
- if(!fuse||advOpen||fuseOri==='up'||cv.width<=cv.height)return;
+ if(fuse&&fuseKind==='aft'&&!advOpen){aftCompose();return}
+ if(!fuse||advOpen||fuseKind==='aft'||fuseKind==='room'||fuseOri==='up'||cv.width<=cv.height)return;
  const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;t.getContext('2d').drawImage(cv,0,0);
  const w=cv.width,h=cv.height;cv.width=h;cv.height=w;
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,h,w);ctx.save();
  if(fuseOri==='cw'){ctx.translate(h,0);ctx.rotate(Math.PI/2)}else{ctx.translate(0,w);ctx.rotate(-Math.PI/2)}
  ctx.drawImage(t,0,0);ctx.restore();ctx.setTransform(S,0,0,S,0,0);
 }
-function setFuse(on){
+const SPLITBACK={fuse:['Second Half','2U','','Sorcery','Draw a card.'],aft:['Second Half','2U','','Sorcery','Aftermath (Cast this spell only from your graveyard. Then exile it.)\nDraw a card.'],room:['Second Room','3W','','Enchantment — Room','When you unlock this door, draw a card.']};
+function setFuse(on,kind){
+ kind=kind||'fuse';
  if(on&&!fuse){
   if(pwActive)setPW(false);if(spec)setSpec('');if(eqActive)setEq(false);if(meld)setMeld(false);if(bonly())setBattle(false);
   if(dfc){dfc=false;battle=false;face='front';faces.front=null}
-  fuse=true;dfc=true;battle=true;face='front';faces.front=null;
-  const b=JSON.parse(JSON.stringify(BACKDEF));b.type='Blue';b.multi=false;b.mcSel=[];b.v.f=['Second Half','2U','','Sorcery','Draw a card.','',b.v.f[6]||''];b.v.ptOn=false;faces.back=b;
-  fuseTxt=FUSEDEF;fuseOri='ccw';
- }else if(!on&&fuse){
+  fuse=true;dfc=true;battle=true;face='front';faces.front=null;fuseKind=kind;
+  const b=JSON.parse(JSON.stringify(BACKDEF)),sb=SPLITBACK[kind];b.type='Blue';b.multi=false;b.mcSel=[];b.v.f=[sb[0],sb[1],sb[2],sb[3],sb[4],'',b.v.f[6]||''];b.v.ptOn=false;faces.back=b;
+  fuseTxt=kind==='fuse'?FUSEDEF:'';fuseOri=kind==='room'?'up':'ccw';
+  if(kind==='room'&&!/Room/.test($('type').value)&&/^(Creature|Sorcery|Instant|Enchantment|Artifact|Land)?\s*$|^Creature — Elf$|^Enchantment$/.test($('type').value))$('type').value='Enchantment — Room';
+ }else if(on&&fuse&&fuseKind!==kind){
+  fuseKind=kind;fuseTxt=kind==='fuse'?(fuseTxt||FUSEDEF):'';fuseOri=kind==='room'?'up':(fuseOri==='up'||fuseKind==='room'?'ccw':fuseOri);
+ }else if(!on&&fuse&&fuseKind===kind){
   if(face==='back'&&faces.front){faces[face]=snap();restore(faces.front)}
-  fuse=false;dfc=false;battle=false;face='front';
+  fuse=false;dfc=false;battle=false;face='front';fuseKind='fuse';
  }
- $('fuseOn').checked=fuse;$('dfcOn').checked=false;syncBattle();draw();
+ $('fuseOn').checked=fuse&&fuseKind==='fuse';$('aftOn').checked=fuse&&fuseKind==='aft';$('roomOn').checked=fuse&&fuseKind==='room';$('dfcOn').checked=false;syncBattle();draw();
 }
-$('fuseOn').onchange=()=>setFuse($('fuseOn').checked);
+$('fuseOn').onchange=()=>setFuse($('fuseOn').checked,'fuse');
+$('aftOn').onchange=()=>setFuse($('aftOn').checked,'aft');
+$('roomOn').onchange=()=>setFuse($('roomOn').checked,'room');
+$('roomArtSel').onchange=()=>{roomArt=$('roomArtSel').value;roomNote();draw()};$('roomGapOn').onchange=()=>{roomGap=$('roomGapOn').checked;draw()};
+
+$('aftOri').onchange=()=>{fuseOri=$('aftOri').value;draw()};
 $('plKind').onchange=()=>{const h=$('plKind').value==='h',t=$('type');if(h&&/^Plane\b/.test(t.value))t.value='Phenomenon';else if(!h&&/^Phenomenon\b/.test(t.value))t.value='Plane \u2014 Custom';syncOpts();draw()};
 $('plSize').onchange=()=>draw();$('plChaos').addEventListener('input',draw);
 $('plSym').onclick=()=>{const el=$('desc'),a=el.selectionStart==null?el.value.length:el.selectionStart,e=el.selectionEnd==null?a:el.selectionEnd;el.value=el.value.slice(0,a)+'{CHAOS}'+el.value.slice(e);el.selectionStart=el.selectionEnd=a+7;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus()};
@@ -1463,8 +1617,8 @@ $('plSym').onclick=()=>{const el=$('desc'),a=el.selectionStart==null?el.value.le
 $('halfL').onclick=()=>{if(face!=='front')flipFace()};$('halfR').onclick=()=>{if(face!=='back')flipFace()};
 $('fuseTxt').oninput=()=>{fuseTxt=$('fuseTxt').value;draw()};
 $('fuseOri').onchange=()=>{fuseOri=$('fuseOri').value;syncBattle();draw()};
-function setOrient(){const M=isMB(),L=isBV()||fuse,P=type===PLN,w=S*(M?(meldVert?880:1260):(L||P)?880:630),h=S*(M?(meldVert?1260:880):P?plH():L?630:880);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
-function snap(){return {adv:advForSnap(),type,img,userImg,zoom,ox,oy,artMode,ifx:{...IFX},mcSel:[...mcSel],multi:$('multi').checked,pwOn:$('pwOn').checked,pwActive,pwSaved,pwType,eqOn:$('eqOn').checked,eqActive,eqSaved,eqType,sp:{spec,specSaved,specDescSaved,tc:{...specTC},dc:{...specDC}},tk:[$('tkKind').value,$('tkCol').value,$('tkLeg').checked,$('tkLbl').checked],pl:[$('plKind').value,$('plSize').value,$('plChaos').value],col:[$('colR').value,$('colSet').value,$('colNum').value,$('colGem').checked,$('colLine').checked],ad:[$('adOn').checked,$('adName').value,$('adCost').value,$('adType').value,$('adText').value],scryRef:scryRef?{...scryRef}:null,ptState:{...ptState},ltype,stype,lastDef,bank:JSON.parse(JSON.stringify(bank)),
+function setOrient(){const M=isMB(),L=isBV()||(fuse&&fuseKind!=='aft'),AF=fuse&&fuseKind==='aft',P=type===PLN,w=S*(M?(meldVert?880:1260):(L||P)?880:630),h=S*(M?(meldVert?1260:880):P?plH():AF?AFTH:L?630:880);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
+function snap(){return {adv:advForSnap(),type,img,userImg,zoom,ox,oy,artMode,ifx:{...IFX},mcSel:[...mcSel],multi:$('multi').checked,pwOn:$('pwOn').checked,pwActive,pwSaved,pwType,eqOn:$('eqOn').checked,eqActive,eqSaved,eqType,sp:{spec,specSaved,specDescSaved,tc:{...specTC},dc:{...specDC}},tk:[$('tkKind').value,$('tkCol').value,$('tkLeg').checked,$('tkLbl').checked],pl:[$('plKind').value,$('plSize').value,$('plChaos').value],col:[$('colR').value,$('colSet').value,$('colNum').value,$('colGem').checked,$('colLine').checked],ad:[$('adOn').checked,$('adName').value,$('adCost').value,$('adType').value,$('adText').value],scryRef:scryRef?{...scryRef}:null,fo:[$('foCi').checked,ciVal(),$('foDv').checked,$('foLg').checked],ptState:{...ptState},ltype,stype,lastDef,bank:JSON.parse(JSON.stringify(bank)),
  v:{f:F5.map(k=>$(k).value),ptOn:$('ptOn').checked,pwl:$('pwl').value,pc:[1,2,3,4].map(i=>$('pwc'+i).value),pt:[1,2,3,4].map(i=>$('pwt'+i).value),lv:[1,2,3].map(i=>[$('lvr'+i).value,$('lvp'+i).value,$('lvt'+i).value]),cl:[2,3].map(i=>[$('clc'+i).value,$('clt'+i).value]),sg:[1,2,3,4].map(i=>[$('sgl'+i).value,$('sgt'+i).value]),sgc:$('sgCr').checked}}}
 function restore(s){
  adv=s.adv?JSON.parse(JSON.stringify(s.adv)):null;type=s.type==='Gameplay Tracker'?TRKN:s.type==='Vehicle'?'Artifact':s.type;{const c=s.col||['','','',false,false];$('colR').value=c[0];$('colSet').value=c[1];$('colNum').value=c[2];$('colGem').checked=!!c[3];$('colLine').checked=!!c[4];const a=s.ad||[false,'Quick Strike','R','Instant \u2014 Adventure','Quick Strike deals 2 damage to target creature.'];$('adOn').checked=!!a[0];$('adName').value=a[1];$('adCost').value=a[2];$('adType').value=a[3];$('adText').value=a[4]}
@@ -1472,6 +1626,7 @@ function restore(s){
  mcSel.clear();s.mcSel.forEach(k=>mcSel.add(k));$('multi').checked=s.multi;$('pwOn').checked=s.pwOn;
  pwActive=s.pwActive;pwSaved=s.pwSaved;pwType=s.pwType;scryRef=s.scryRef?{...s.scryRef}:null;$('eqOn').checked=!!s.eqOn;eqActive=!!s.eqActive;eqSaved=s.eqSaved||'';eqType=s.eqType||'Artifact \u2014 Equipment';Object.keys(ptState).forEach(k=>delete ptState[k]);Object.assign(ptState,s.ptState);if('Gameplay Tracker' in ptState){ptState[TRKN]=ptState['Gameplay Tracker'];delete ptState['Gameplay Tracker']}
  ltype=s.ltype;stype=s.stype;lastDef=s.lastDef;bank.t=s.bank.t;bank.s=s.bank.s;bank.p=s.bank.p||['Silent Gardens','','','Plane \u2014 Custom','Creatures you control get +1/+1.'];bank.k=s.bank.k||['Soldier','','1/1','Token Creature \u2014 Soldier','Vigilance'];
+ {const o=s.fo||[false,'',false,false];$('foCi').checked=!!o[0];$('foCiRow').dataset.v=o[1]||'';$('foDv').checked=!!o[2];$('foLg').checked=!!o[3];foSync()}
  F5.forEach((k,i)=>$(k).value=s.v.f[i]??'');$('ptOn').checked=s.v.ptOn;$('pwl').value=s.v.pwl;
  [1,2,3,4].forEach(i=>{$('pwc'+i).value=s.v.pc[i-1];$('pwt'+i).value=s.v.pt[i-1]});
  {const q=s.sp||{};spec=q.spec||'';specSaved=q.specSaved||'';specDescSaved=q.specDescSaved||'';Object.assign(specTC,q.tc||{lv:'Creature \u2014 Wizard',cl:'Enchantment \u2014 Class'});Object.assign(specDC,q.dc||{});$('lvOn').checked=spec==='lv';$('clOn').checked=spec==='cl';
@@ -1484,11 +1639,11 @@ function restore(s){
 }
 function syncBattle(){
  const bv=isBV(),ok=face==='front'&&!dfc&&!meld&&type!=='Land'&&type!==TRKN&&type!==TKN&&type!==PLN&&!pwActive&&!spec&&!$('futOn').checked;
- $('battleLbl').hidden=!ok;$('dfcLbl').hidden=!(!meld&&!bonly()&&!fuse&&type!=='Land'&&type!==TRKN&&type!==TKN&&type!==PLN&&!spec);$('dfcBox').hidden=!dfc||fuse;$('dfcOn').checked=dfc&&!fuse;$('fuseLbl').hidden=!(fuse||(!meld&&!battle&&!pwActive&&!spec&&!eqActive&&type!=='Land'&&type!==TRKN&&type!==TKN&&type!==PLN&&!$('futOn').checked&&face==='front'));$('fuseBox').hidden=!fuse;fuseDropText();$('fuseOriW').hidden=!(fuse&&advOpen);$('fuseOn').checked=fuse;if($('fuseTxt').value!==fuseTxt)$('fuseTxt').value=fuseTxt;$('fuseOri').value=fuseOri;CHIPS[TRKN].style.display=CHIPS[TKN].style.display=fuse?'none':'';CHIPS[PLN].style.display=(battle||fuse||meld)?'none':'';$('battlePanel').hidden=!bv;$('flip').hidden=!battle||fuse;$('halfL').hidden=$('halfR').hidden=!fuse;$('halfL').setAttribute('aria-pressed',face==='front');$('halfR').setAttribute('aria-pressed',face==='back');
+ $('battleLbl').hidden=!ok;$('dfcLbl').hidden=!(!meld&&!bonly()&&!fuse&&type!=='Land'&&type!==TRKN&&type!==TKN&&type!==PLN&&!spec);$('dfcBox').hidden=!dfc||fuse;$('dfcOn').checked=dfc&&!fuse;{const sp=fuse||(!meld&&!battle&&!pwActive&&!spec&&!eqActive&&type!=='Land'&&type!==TRKN&&type!==TKN&&type!==PLN&&!$('futOn').checked&&face==='front');$('fuseLbl').hidden=$('aftLbl').hidden=$('roomLbl').hidden=!sp;$('aftOn').checked=fuse&&fuseKind==='aft';$('roomOn').checked=fuse&&fuseKind==='room';$('aftBox').hidden=!(fuse&&fuseKind!=='fuse');$('aftOriW').hidden=fuseKind!=='aft';$('roomOptW').hidden=fuseKind!=='room';$('roomArtSel').value=roomArt;roomNote();$('roomGapOn').checked=roomGap;$('aftOri').value=fuseOri==='cw'?'cw':'ccw';$('aftHint').textContent=fuseKind==='aft'?'An aftermath card has an upright top half and a lower half printed sideways that can only be cast from the graveyard. Use the Top and Bottom buttons beside the card to choose which half you are editing.':'A room card has two doors side by side, shown upright while you edit and turned sideways in the deck, downloads and printouts. Use the Left and Right buttons beside the card to choose which door you are editing.'}$('fuseBox').hidden=!(fuse&&fuseKind==='fuse');fuseDropText();try{foSync()}catch(e){}$('fuseOriW').hidden=!(fuse&&fuseKind==='fuse'&&advOpen);$('fuseOn').checked=fuse&&fuseKind==='fuse';if($('fuseTxt').value!==fuseTxt)$('fuseTxt').value=fuseTxt;$('fuseOri').value=fuseOri;CHIPS[TRKN].style.display=CHIPS[TKN].style.display=fuse?'none':'';CHIPS[PLN].style.display=(battle||fuse||meld)?'none':'';$('battlePanel').hidden=!bv;$('flip').hidden=!battle||fuse;$('halfL').hidden=$('halfR').hidden=!fuse;$('halfL').textContent=fuseKind==='aft'?'Top':'Left';$('halfR').textContent=fuseKind==='aft'?'Bottom':'Right';$('halfL').setAttribute('aria-pressed',face==='front');$('halfR').setAttribute('aria-pressed',face==='back');
  $('artMode').hidden=bv||fuse||type===PLN;$('artMode').previousElementSibling.hidden=bv||fuse||type===PLN;
  $('dl').textContent=battle&&!fuse?(face==='front'?'Download front as JPEG':'Download back as JPEG'):'Download as JPEG';
  document.querySelector('.app').classList.toggle('wide',battle||type===PLN);document.querySelector('.cardrow').classList.toggle('port',!bv&&type!==PLN);document.querySelector('.cardrow').classList.toggle('bt',battle||type===PLN);
- $('sideTag').textContent=battle?(fuse?(face==='front'?'Editing: left half':'Editing: right half'):dfc?(face==='front'?'Editing: front face':'Editing: back face'):(face==='front'?'Editing: front (battle)':'Editing: back side')):'';
+ $('sideTag').textContent=battle?(fuse?(fuseKind==='aft'?(face==='front'?'Editing: top half':'Editing: bottom half'):fuseKind==='room'?(face==='front'?'Editing: left door':'Editing: right door'):(face==='front'?'Editing: left half':'Editing: right half')):dfc?(face==='front'?'Editing: front face':'Editing: back face'):(face==='front'?'Editing: front (battle)':'Editing: back side')):'';
  syncPW();syncEq();syncMeld();syncSpec();syncFut();
 }
 function setBattle(on){
@@ -1615,7 +1770,7 @@ function editCard(i){
  const c=deck.cards[i],d=c.data;editIdx=i;fuse=false;$('fuseOn').checked=false;
  if(d.meld){battle=false;dfc=false;$('dfcOn').checked=false;$('battleOn').checked=false;face='front';meld=true;meldVert=!!d.vert;mface='a';meldLast='a';meldFaces={a:clone(d.a),b:clone(d.b),m:clone(d.m)};$('meldOn').checked=true;restore(meldFaces.a)}
  else{meld=false;meldVert=false;meldFaces=null;mface='a';$('meldOn').checked=false;
-  if(d.battle){faces.front=clone(d.front);faces.back=clone(d.back);face='front';battle=true;dfc=!!d.dfc;fuse=!!d.fuse;if(fuse){fuseTxt=d.fz.t;fuseOri=d.fz.o}$('fuseOn').checked=fuse;$('dfcOn').checked=dfc&&!fuse;if(dfc)$('dfcKind').value=d.dk||'t';battleSaved=d.bSaved;battleType=d.bType;$('bdef').value=d.def;$('battleOn').checked=!dfc;restore(faces.front);if(fuse)adv=d.fz.adv?JSON.parse(JSON.stringify(d.fz.adv)):null}
+  if(d.battle){faces.front=clone(d.front);faces.back=clone(d.back);face='front';battle=true;dfc=!!d.dfc;fuse=!!d.fuse;if(fuse){fuseTxt=d.fz.t;fuseOri=d.fz.o;fuseKind=d.fz.k||'fuse';roomArt=d.fz.ra||'one';roomGap=!!d.fz.rg}$('fuseOn').checked=fuse&&fuseKind==='fuse';$('aftOn').checked=fuse&&fuseKind==='aft';$('roomOn').checked=fuse&&fuseKind==='room';$('dfcOn').checked=dfc&&!fuse;if(dfc)$('dfcKind').value=d.dk||'t';battleSaved=d.bSaved;battleType=d.bType;$('bdef').value=d.def;$('battleOn').checked=!dfc;restore(faces.front);if(fuse)adv=d.fz.adv?JSON.parse(JSON.stringify(d.fz.adv)):null}
   else{face='front';battle=false;dfc=false;$('dfcOn').checked=false;$('battleOn').checked=false;restore(clone(d.s))}}
  syncEdit();draw();
  $('msg').textContent='Editing “'+c.name+'”. Press “Update card in deck” to save your changes.';
@@ -1643,11 +1798,11 @@ new MutationObserver(dockPad).observe($('deckCount'),{childList:true,characterDa
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('deckPanel').classList.contains('open')&&!document.querySelector('.dldlg:not([hidden]),.dv:not([hidden])'))dockSet(false)});
 function applyMode(){appEl.classList.toggle('deckmode',deckMode);$('pageSub').textContent=deckMode?'Design a card, press \u201cAdd to deck\u201d, and repeat. Download the finished deck as JPEGs or a print-ready PDF.':'Design the front of a fantasy trading card and download it as a JPEG.';$('addDeck').hidden=!deckMode;$('addSingle').hidden=deckMode;$('deckPanel').hidden=!deckMode;renderDeck();dockPad()}
 function thumb(){
- draw();lastLand=isBV()||(fuse&&cv.width>cv.height)||type===PLN;const w=lastLand?460:320,h=Math.round(w*cv.height/cv.width),t=document.createElement('canvas');
- t.width=w;t.height=h;const c=t.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',.88);
+ draw();const src=outSrc();lastLand=isBV()||(fuse&&fuseKind!=='room'&&cv.width>cv.height)||type===PLN;const w=lastLand?460:320,h=Math.round(w*src.height/src.width),t=document.createElement('canvas');
+ t.width=w;t.height=h;const c=t.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,0,0,w,h);return t.toDataURL('image/jpeg',.88);
 }
 const fuseName=()=>((faces.front.v.f[0]||'').trim()||'Left half')+' // '+((faces.back.v.f[0]||'').trim()||'Right half');
-function fuseData(){return {battle:true,dfc:true,fuse:true,fz:{t:fuseTxt,o:fuseOri,adv:advForSnap()},dk:'t',front:clone(faces.front),back:clone(faces.back),def:'',bSaved:'',bType:battleType}}
+function fuseData(){return {battle:true,dfc:true,fuse:true,fz:{t:fuseTxt,o:fuseOri,k:fuseKind,ra:roomArt,rg:roomGap,adv:advForSnap()},dk:'t',front:clone(faces.front),back:clone(faces.back),def:'',bSaved:'',bType:battleType}}
 function addToDeck(asNew){
  if(meld){addMeldToDeck(asNew);return}
  if(fuse)faces[face]=snap();
@@ -1666,11 +1821,11 @@ function addToDeck(asNew){
 let EW=744,EH=1039,EDPI=300; // 63 x 88 mm; 300 dpi standard, 600 dpi high
 function setQuality(q){S=q===4?5:q===3?3:2;EW=q===4?2976:q===3?1488:744;EH=q===4?4157:q===3?2079:1039;EDPI=q===4?1200:q===3?600:300}
 function exportCanvas(){
- const fl=fuse&&cv.width>cv.height,c=document.createElement('canvas');c.width=fl?EH:EW;c.height=fl?EW:EH;
+ const fl=fuse&&fuseKind!=='room'&&cv.width>cv.height,c=document.createElement('canvas');c.width=fl?EH:EW;c.height=fl?EW:EH;
  if(type===PLN){const o=$('plSize').value!=='n';c.width=Math.round((o?127:88)/25.4*EDPI);c.height=Math.round((o?88.9:63)/25.4*EDPI)}const x=c.getContext('2d');
  x.imageSmoothingQuality='high';if(OUTFMT!=='png'){x.fillStyle='#0c0b0a';x.fillRect(0,0,c.width,c.height)}
  if(isBV()){x.save();x.translate(0,EH);x.rotate(-Math.PI/2);x.drawImage(cv,0,0,EH,EW);x.restore()}
- else x.drawImage(cv,0,0,c.width,c.height);
+ else x.drawImage(outSrc(),0,0,c.width,c.height);
  return c;
 }
 function jpegBlob(c){
@@ -1773,7 +1928,7 @@ async function showPreview(isDeck,opt){
  const dlg=$('dlPrev'),box=$('dpPages');box.textContent='';$('dpNote').textContent='Working out the pages…';dlg.hidden=false;
  const imgs=[],urls=[];
  if(isDeck){deck.cards.forEach(c=>c.sides.forEach((u,j)=>{const ls=c.land[j];imgs.push({mw:ls?88:63,mh:ls?63:88,q:c.qty||1});urls.push(u)}))}
- else{draw();const ls=isBV()||(fuse&&cv.width>cv.height)||type===PLN;let mw=ls?88:63,mh=ls?63:88;if(type===PLN&&$('plSize').value!=='n'){mw=127;mh=88.9}imgs.push({mw,mh,q:1});urls.push(cv.toDataURL('image/jpeg',.6))}
+ else{draw();const ls=isBV()||(fuse&&fuseKind!=='room'&&cv.width>cv.height)||type===PLN;let mw=ls?88:63,mh=ls?63:88;if(type===PLN&&$('plSize').value!=='n'){mw=127;mh=88.9}imgs.push({mw,mh,q:1});urls.push(outSrc().toDataURL('image/jpeg',.6))}
  if(!imgs.length){$('dpNote').textContent='There are no cards to preview yet.';}
  const pages=layoutPages(imgs,Object.assign({},opt,{deck:isDeck}));
  const pics=await Promise.all(urls.map(u=>loadImg(u).catch(()=>null)));
@@ -1896,13 +2051,13 @@ async function downloadDeck(){
  OUTFMT=(opt.fmt==='png'||(opt.fmt==='zip'&&opt.zipType==='png'))?'png':'jpg';m.textContent='Rendering the deck\u2026';btn.disabled=true;
  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
  const files=[],slug=t=>(t.trim()||'card').replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-'),dn=slug(deck.name);
- const cur=snap(),kf=face,kfr=faces.front,kbk=faces.back,kb={fu:[fuse,fuseTxt,fuseOri],dfc:dfc,dk:$('dfcKind').value,b:battle,s:battleSaved,t:battleType,d:$('bdef').value,o:$('battleOn').checked},km={m:meld,f:mface,mf:meldFaces,l:meldLast,v:meldVert};
+ const cur=snap(),kf=face,kfr=faces.front,kbk=faces.back,kb={fu:[fuse,fuseTxt,fuseOri,fuseKind],dfc:dfc,dk:$('dfcKind').value,b:battle,s:battleSaved,t:battleType,d:$('bdef').value,o:$('battleOn').checked},km={m:meld,f:mface,mf:meldFaces,l:meldLast,v:meldVert};
  try{
   setQuality(opt.q);
   deck.cards.forEach((c,i)=>{const st=files.length,d=c.data,nn=String(i+1).padStart(2,'0'),base=dn+'-'+nn+'-'+slug(c.name)+(c.qty>1?'-x'+c.qty:'');
    meld=false;meldFaces=null;mface='a';meldVert=false;dfc=false;
    fuse=false;
-   if(d.fuse){battle=true;dfc=true;fuse=true;fuseTxt=d.fz.t;fuseOri=(opt.fmt!=='jpg'&&d.fz.o==='up')?'ccw':d.fz.o;face='front';faces.front=clone(d.front);faces.back=clone(d.back);restore(faces.front);adv=d.fz.adv?JSON.parse(JSON.stringify(d.fz.adv)):null;draw();files.push({fn:base+'.jpg',b:jpegBlob(exportCanvas())})}
+   if(d.fuse){battle=true;dfc=true;fuse=true;fuseTxt=d.fz.t;fuseKind=d.fz.k||'fuse';roomArt=d.fz.ra||'one';roomGap=!!d.fz.rg;fuseOri=(opt.fmt!=='jpg'&&d.fz.o==='up')?'ccw':d.fz.o;face='front';faces.front=clone(d.front);faces.back=clone(d.back);restore(faces.front);adv=d.fz.adv?JSON.parse(JSON.stringify(d.fz.adv)):null;draw();files.push({fn:base+'.jpg',b:jpegBlob(exportCanvas())})}
    else if(d.meld){battle=false;meld=true;meldVert=!!d.vert;
     mface='a';restore(clone(d.a));draw();files.push({fn:base+'-1-front.jpg',b:jpegBlob(exportCanvas())});
     mface='m';restore(clone(d.m));exporting=true;draw();const h0=jpegBlob(meldHalf(0,EW,EH)),h1=jpegBlob(meldHalf(1,EW,EH));exporting=false;files.push({fn:base+'-1-back.jpg',b:h0});
@@ -1914,7 +2069,7 @@ async function downloadDeck(){
    files.slice(st).forEach(f=>f.q=c.qty||1);
   });
  }finally{
-  setQuality(2);exporting=false;meldVert=km.v;meld=km.m;mface=km.f;meldFaces=km.mf;meldLast=km.l;battle=kb.b;dfc=!!kb.dfc;[fuse,fuseTxt,fuseOri]=kb.fu;$('fuseOn').checked=fuse;$('dfcKind').value=kb.dk||'t';battleSaved=kb.s;battleType=kb.t;$('bdef').value=kb.d;$('battleOn').checked=kb.o;face=kf;faces.front=kfr;faces.back=kbk;restore(cur);draw();
+  setQuality(2);exporting=false;meldVert=km.v;meld=km.m;mface=km.f;meldFaces=km.mf;meldLast=km.l;battle=kb.b;dfc=!!kb.dfc;[fuse,fuseTxt,fuseOri,fuseKind]=kb.fu;fuseKind=fuseKind||'fuse';$('fuseOn').checked=fuse;$('dfcKind').value=kb.dk||'t';battleSaved=kb.s;battleType=kb.t;$('bdef').value=kb.d;$('battleOn').checked=kb.o;face=kf;faces.front=kfr;faces.back=kbk;restore(cur);draw();
  }
  await deliver(files,opt,dn,m);
  btn.disabled=!deck.cards.length;
@@ -1960,7 +2115,7 @@ function cardRows(c){
  const d=c.data,f=faceOf(c),v=f.v.f,r=[],tag=[];
  const stripped=t=>(t||'').trim();
  if(d.meld)tag.push('Meld'+(c.side===1||c.side===3?' (melded back)':''));
- if(d.battle)tag.push(d.fuse?'Fuse':d.dfc?(d.dk==='m'?'Modal double-faced':'Transform'):'Battle');
+ if(d.battle)tag.push(d.fuse?(d.fz&&d.fz.k==='aft'?'Aftermath':d.fz&&d.fz.k==='room'?'Room':'Fuse'):d.dfc?(d.dk==='m'?'Modal double-faced':'Transform'):'Battle');
  if(f.type===PLN)tag.push(f.pl&&f.pl[0]==='h'?'Phenomenon':'Plane');if(f.pwActive)tag.push('Planeswalker');if(f.spec==='lv'||(f.sp&&f.sp.spec==='lv'))tag.push('Level up creature');if((f.sp&&f.sp.spec==='cl'))tag.push('Class');if(f.eqActive)tag.push('Equipment');
  r.push([d.fuse?'Left half':'Name',stripped(v[0])||'\u2014']);if(d.fuse)r.push(['Right half',stripped(d.back.v.f[0])||'\u2014']);
  if(stripped(v[1]))r.push(['Mana cost',stripped(v[1])]);
@@ -2322,6 +2477,9 @@ function parseLevelText(text){
 }
 const meldInfo=c=>{if(!c||c.layout!=='meld'||!c.all_parts)return null;const parts=c.all_parts.filter(x=>x.component==='meld_part'),res=c.all_parts.find(x=>x.component==='meld_result');return parts.length>=2&&res?{parts,res}:null};
 const isFuseCard=c=>c.layout==='split'&&Array.isArray(c.card_faces)&&c.card_faces.length===2&&(/\bfuse\b/i.test((c.keywords||[]).join(' '))||c.card_faces.some(f=>/\bFuse\b/.test(f.oracle_text||'')));
+const isAftCard=c=>c.layout==='split'&&Array.isArray(c.card_faces)&&c.card_faces.length===2&&!isFuseCard(c)&&((c.keywords||[]).some(k=>/^aftermath$/i.test(k))||/^Aftermath\b/m.test(c.card_faces[1].oracle_text||''));
+const isRoomCard=c=>(c.layout==='split'||c.layout==='room')&&Array.isArray(c.card_faces)&&c.card_faces.length===2&&c.card_faces.every(f=>/\bRoom\b/.test(f.type_line||''));
+const splitKind=c=>isFuseCard(c)?'fuse':isAftCard(c)?'aft':isRoomCard(c)?'room':null;
 const isDfcCard=c=>(c.layout==='transform'||c.layout==='modal_dfc')&&Array.isArray(c.card_faces)&&c.card_faces.length===2;
 async function applyScryDfc(c){
  const fs=c.card_faces,mk=f=>({...c,...f,card_faces:undefined,layout:'normal',id:c.id,oracle_id:c.oracle_id,set:c.set,rarity:c.rarity,collector_number:c.collector_number,colors:f.colors||c.colors,name:f.name});
@@ -2330,11 +2488,12 @@ async function applyScryDfc(c){
  resetEditor();dfc=true;battle=true;$('dfcKind').value=c.layout==='modal_dfc'?'m':'t';face='front';faces.front=clone(snaps[0]);faces.back=clone(snaps[1]);restore(clone(snaps[0]));syncBattle();draw();
  return ok;
 }
-async function applyScryFuse(c){
+async function applyScryFuse(c,kind){
+ kind=kind||'fuse';
  const fs=c.card_faces,mk=f=>({...c,...f,card_faces:undefined,layout:'normal',id:c.id,oracle_id:c.oracle_id,set:c.set,rarity:c.rarity,collector_number:c.collector_number,colors:f.colors||c.colors,name:f.name,oracle_text:(f.oracle_text||'').split('\n').filter(l=>!/^Fuse\b/.test(l)).join('\n')});
  let ok=true;const snaps=[];
  for(const f of fs){if(!(await applyScry(mk(f),{noBattle:true})))ok=false;snaps.push(clone(snap()))}
- resetEditor();dfc=true;battle=true;fuse=true;fuseOri='ccw';fuseTxt=FUSEDEF;face='front';faces.front=clone(snaps[0]);faces.back=clone(snaps[1]);restore(clone(snaps[0]));$('fuseOn').checked=true;syncBattle();draw();
+ resetEditor();dfc=true;battle=true;fuse=true;fuseKind=kind;fuseOri=kind==='room'?'up':'ccw';fuseTxt=kind==='fuse'?FUSEDEF:'';face='front';faces.front=clone(snaps[0]);faces.back=clone(snaps[1]);restore(clone(snaps[0]));$('fuseOn').checked=kind==='fuse';$('aftOn').checked=kind==='aft';$('roomOn').checked=kind==='room';syncBattle();draw();
  return ok;
 }
 function makeDfcEntry(){
@@ -2392,6 +2551,7 @@ async function applyScry(c,opt){
   else if(cls){setSpec('cl');text=cls.l1;[2,3].forEach(n=>{const q=cls.lv.find(x=>x.n===n);$('clc'+n).value=q?q.cost:'';$('clt'+n).value=q?q.text:''})}
   else if(lvl){setSpec('lv');text=lvl.top;[1,2,3].forEach(i=>{const q=lvl.lv[i-1]||{r:'',p:'',t:''};$('lvr'+i).value=q.r;$('lvp'+i).value=q.p;$('lvt'+i).value=q.t})}}
  scryRef={name:c.name,oid:c.oracle_id||(fs[0]&&fs[0].oracle_id)||'',pid:c.id,ill:f.illustration_id||c.illustration_id||''};
+ {const ci=(f.color_indicator||c.color_indicator||[]).filter(k=>CIC[k]),fe=f.frame_effects||c.frame_effects||[];$('foCi').checked=ci.length>0;$('foCiRow').dataset.v=WUBRG.split('').filter(k=>ci.includes(k)).join('');$('foDv').checked=fe.includes('devoid');$('foLg').checked=fe.includes('legendary');foSync()}
  $('name').value=f.name||c.name;$('cost').value=cost;$('desc').value=text;
  if(type===PLN){const ph=/^\s*Phenomenon/i.test(tl);$('plKind').value=ph?'h':'p';const ls=text.split('\n'),ci=ph?-1:ls.findIndex(l=>/chaos ensues|you roll \{CHAOS\}/i.test(l));
   if(ci>=0){$('desc').value=ls.slice(0,ci).join('\n').trim();$('plChaos').value=ls.slice(ci).join(' ').replace(/^Whenever you roll \{CHAOS\},?\s*/i,'Whenever chaos ensues, ')}else $('plChaos').value=PLCH}$('artist').value=artist;$('type').value=tl;
@@ -2404,7 +2564,7 @@ async function applyScry(c,opt){
 }
 async function pickCard(c){
  const m=$('pxMsg');m.textContent='Filling in \u201c'+c.name+'\u201d\u2026';
- try{let ok;if(meldInfo(c)){try{ok=await applyScryMeld(c)}catch(e){ok=await applyScry(c)}}else if(isFuseCard(c)){try{ok=await applyScryFuse(c)}catch(e){ok=await applyScry(c)}}else if(isDfcCard(c)){try{ok=await applyScryDfc(c)}catch(e){ok=await applyScry(c)}}else ok=await applyScry(c);if(ok)m.textContent='Filled in \u201c'+c.name+'\u201d. Add it to your deck or download it.'}
+ try{let ok;if(meldInfo(c)){try{ok=await applyScryMeld(c)}catch(e){ok=await applyScry(c)}}else if(splitKind(c)){try{ok=await applyScryFuse(c,splitKind(c))}catch(e){ok=await applyScry(c)}}else if(isDfcCard(c)){try{ok=await applyScryDfc(c)}catch(e){ok=await applyScry(c)}}else ok=await applyScry(c);if(ok)m.textContent='Filled in \u201c'+c.name+'\u201d. Add it to your deck or download it.'}
  catch(e){m.textContent='Could not use that card.'}
 }
 // ================= Import a deck (Moxfield / Archidekt / pasted list) =================
@@ -2528,7 +2688,7 @@ async function impFind(){
 }
 const artOf=c=>{const fs=c.card_faces||[],dfc=['transform','modal_dfc','reversible_card','double_faced_token','art_series'].includes(c.layout),f=dfc&&fs[0]?fs[0]:c;return (f.image_uris||c.image_uris||(fs[0]&&fs[0].image_uris)||{}).art_crop};
 async function buildImported(found,progress){
- const cur=snap(),kf=face,kfr=faces.front,kbk=faces.back,kb={fu:[fuse,fuseTxt,fuseOri],dfc:dfc,dk:$('dfcKind').value,b:battle,s:battleSaved,t:battleType,d:$('bdef').value,o:$('battleOn').checked},kei=editIdx,cards=[];
+ const cur=snap(),kf=face,kfr=faces.front,kbk=faces.back,kb={fu:[fuse,fuseTxt,fuseOri,fuseKind],dfc:dfc,dk:$('dfcKind').value,b:battle,s:battleSaved,t:battleType,d:$('bdef').value,o:$('battleOn').checked},kei=editIdx,cards=[];
  try{
   const urls=[...new Set(found.map(f=>artOf(f.card)).filter(Boolean))];let done=0,idx=0;
   const worker=async()=>{while(idx<urls.length){const u=urls[idx++];try{await loadArtCanvas(u)}catch(e){}done++;progress('Downloading artwork '+done+' of '+urls.length+'\u2026')}};
@@ -2538,7 +2698,7 @@ async function buildImported(found,progress){
    const f=found[i];
    if(meldInfo(f.card)){const ids=meldIds(f.card);if(ids.some(x=>melded.has(x)))continue;
     try{await applyScryMeld(f.card);ids.forEach(x=>melded.add(x));cards.push({...makeMeldEntry(),qty:f.qty});continue}catch(e){resetEditor()}}
-   if(isFuseCard(f.card)){try{await applyScryFuse(f.card);cards.push({...makeDfcEntry(),qty:f.qty});continue}catch(e){resetEditor()}}
+   if(splitKind(f.card)){try{await applyScryFuse(f.card,splitKind(f.card));cards.push({...makeDfcEntry(),qty:f.qty});continue}catch(e){resetEditor()}}
    if(isDfcCard(f.card)){try{await applyScryDfc(f.card);cards.push({...makeDfcEntry(),qty:f.qty});continue}catch(e){resetEditor()}}
    await applyScry(f.card,{noBattle:true});
    cards.push({name:$('name').value||f.card.name,sides:[thumb()],land:[false],side:0,qty:f.qty,data:{battle:false,s:clone(snap())}});
@@ -2546,7 +2706,7 @@ async function buildImported(found,progress){
   }
  }finally{
   artCache.clear();
-  meld=false;meldVert=false;meldFaces=null;mface='a';$('meldOn').checked=false;battle=kb.b;dfc=!!kb.dfc;[fuse,fuseTxt,fuseOri]=kb.fu;$('fuseOn').checked=fuse;$('dfcKind').value=kb.dk||'t';battleSaved=kb.s;battleType=kb.t;$('bdef').value=kb.d;$('battleOn').checked=kb.o;face=kf;faces.front=kfr;faces.back=kbk;restore(cur);editIdx=kei;draw();
+  meld=false;meldVert=false;meldFaces=null;mface='a';$('meldOn').checked=false;battle=kb.b;dfc=!!kb.dfc;[fuse,fuseTxt,fuseOri,fuseKind]=kb.fu;fuseKind=fuseKind||'fuse';$('fuseOn').checked=fuse;$('dfcKind').value=kb.dk||'t';battleSaved=kb.s;battleType=kb.t;$('bdef').value=kb.d;$('battleOn').checked=kb.o;face=kf;faces.front=kfr;faces.back=kbk;restore(cur);editIdx=kei;draw();
  }
  return cards;
 }
@@ -2761,7 +2921,7 @@ $('sgCr').onchange=()=>{const on=$('sgCr').checked,t=$('type');if(on){if(!$('ptO
 function drawSaga(T){
  const X=46,Y=100,Wd=262,Ht=668,A={x:318,y:100,w:272,h:668},cr=$('sgCr').checked,NW=66;ART=A;
  ctx.globalAlpha=1;ctx.textBaseline='alphabetic';ctx.textAlign='left';
- if(T.e||T.s)BOW=4;bar(38,38,W-76,52,14,T);BOW=0;
+ crownDraw(T);if(T.e||T.s)BOW=4;bar(38,38,W-76,52,14,T);BOW=0;
  const left=mana($('cost').value,W-50,64);
  ctx.fillStyle='#14110d';let fs=27;const name=$('name').value;
  do{ctx.font='700 '+fs+'px Cinzel,Georgia,serif';fs--}while(ctx.measureText(name).width>left-62&&fs>12);
@@ -2770,8 +2930,8 @@ function drawSaga(T){
  const tbw=cr?W-76-146:W-76;
  if(T.e||T.s)BOW=3;bar(38,776,tbw,46,14,T);BOW=0;
  ctx.fillStyle='#14110d';let ts=23;const tl=$('type').value;
- do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>tbw-54&&ts>11);
- ctx.fillText(tl,56,805);
+ do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>tbw-54-ciShift()&&ts>11);
+ ctx.fillText(tl,56+ciShift(),805);ciDraw(69,799,12);
  if(cr){const pt=$('ptOn').checked?$('pt').value.trim():'';if(pt){bar(W-170,776,124,46,14,T,T.q);ctx.fillStyle='#14110d';ctx.font='700 28px Cinzel,Georgia,serif';ctx.textAlign='center';ctx.fillText(pt,W-108,810);ctx.textAlign='left'}}
  bar(X,Y,Wd,Ht,6,T,T.t);
  const F=(sz,i)=>(i?'italic ':'')+'400 '+sz+'px "EB Garamond",Georgia,serif';
@@ -2803,7 +2963,7 @@ function drawSaga(T){
 function drawClass(T){
  const A={x:50,y:100,w:272,h:668},X=330,Y=100,Wd=260,Ht=668,BH=40;ART=A;
  ctx.globalAlpha=1;ctx.textBaseline='alphabetic';ctx.textAlign='left';
- if(T.e||T.s)BOW=4;bar(38,38,W-76,52,14,T);BOW=0;
+ crownDraw(T);if(T.e||T.s)BOW=4;bar(38,38,W-76,52,14,T);BOW=0;
  const left=mana($('cost').value,W-50,64);
  ctx.fillStyle='#14110d';let fs=27;const name=$('name').value;
  do{ctx.font='700 '+fs+'px Cinzel,Georgia,serif';fs--}while(ctx.measureText(name).width>left-62&&fs>12);
@@ -2811,8 +2971,8 @@ function drawClass(T){
  drawArt(T,A,true);
  if(T.e||T.s)BOW=3;bar(38,776,W-76,46,14,T);BOW=0;
  ctx.fillStyle='#14110d';let ts=23;const tl=$('type').value;
- do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>W-130&&ts>11);
- ctx.fillText(tl,56,805);
+ do{ctx.font='700 '+ts+'px Cinzel,Georgia,serif';ts--}while(ctx.measureText(tl).width>W-130-ciShift()&&ts>11);
+ ctx.fillText(tl,56+ciShift(),805);ciDraw(69,799,12);
  // text column
  bar(X,Y,Wd,Ht,6,T,T.t);
  const F=(sz,i,w)=>(i?'italic ':'')+(w||400)+' '+sz+'px "EB Garamond",Georgia,serif',mw=Wd-44;
@@ -3595,9 +3755,14 @@ function draw(){
  fuseFinish();
 }
 const DEF=JSON.parse(JSON.stringify(snap())),BACKDEF=JSON.parse(JSON.stringify(faces.back));
+(()=>{const row=$('foCiRow');row.style.display='flex';'WUBRG'.split('').forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label',CIN[k]+' colour indicator');b.title=CIN[k][0].toUpperCase()+CIN[k].slice(1);b.style.cssText='width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:'+CIC[k]+';cursor:pointer;padding:0';
+ b.onclick=()=>{let v=row.dataset.v||'';v=v.includes(k)?v.replace(k,''):v+k;row.dataset.v='WUBRG'.split('').filter(c=>v.includes(c)).join('');foSync();draw()};row.append(b)});
+ const style=document.createElement('style');style.textContent='#foCiRow button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}';document.head.append(style);
+ $('foCi').onchange=()=>{if($('foCi').checked&&!ciVal()){const bn=bname(),m={White:'W',Blue:'U',Black:'B',Red:'R',Green:'G'};let v='';if($('multi').checked&&mcSel.size)v=MCN.filter(k=>mcSel.has(k)).map(k=>m[k]).join('');else if(m[bn])v=m[bn];row.dataset.v=v}foSync();draw()};
+ $('foDv').onchange=draw;$('foLg').onchange=draw;foSync()})();
 function resetEditor(){
  meld=false;meldVert=false;$('mOri').value='h';meldFaces=null;mface='a';meldLast='a';$('meldOn').checked=false;
- fuse=false;fuseTxt=FUSEDEF;fuseOri='ccw';$('fuseOn').checked=false;battle=false;dfc=false;$('dfcOn').checked=false;battleSaved='';battleType='Battle — Siege';$('battleOn').checked=false;$('bdef').value='5';
+ fuse=false;fuseKind='fuse';roomArt='one';roomGap=false;fuseTxt=FUSEDEF;fuseOri='ccw';$('fuseOn').checked=false;$('aftOn').checked=false;$('roomOn').checked=false;battle=false;dfc=false;$('dfcOn').checked=false;battleSaved='';battleType='Battle — Siege';$('battleOn').checked=false;$('bdef').value='5';
  face='front';faces.front=null;faces.back=JSON.parse(JSON.stringify(BACKDEF));editIdx=null;
  $('msg').textContent='';$('upMsg').textContent='';
  restore(JSON.parse(JSON.stringify(DEF)));syncEdit();draw();
@@ -4080,9 +4245,9 @@ function showUndo(text,fn){
  b.onclick=()=>{clearTimeout(_undoT);fn();$('msg').textContent='Restored.'};m.append(b);
  _undoT=setTimeout(()=>{if(m.contains(b))m.textContent=''},9000);
 }
-try{if(localStorage.getItem('cd-wn')!=='2026-12zd')$('whatsNew').hidden=false}catch(e){$('whatsNew').hidden=false}
+try{if(localStorage.getItem('cd-wn')!=='2026-12zk')$('whatsNew').hidden=false}catch(e){$('whatsNew').hidden=false}
 $('wnMore').onclick=()=>{const w=$('whatsNew'),o=w.classList.toggle('open');$('wnMore').textContent=o?'Show less':'Show all';$('wnMore').setAttribute('aria-expanded',o?'true':'false')};
-$('wnOk').onclick=()=>{$('whatsNew').hidden=true;try{localStorage.setItem('cd-wn','2026-12zd')}catch(e){}};
+$('wnOk').onclick=()=>{$('whatsNew').hidden=true;try{localStorage.setItem('cd-wn','2026-12zk')}catch(e){}};
 document.addEventListener('paste',e=>{
  const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.kind==='file'&&/^image\//.test(x.type));if(!it)return;
  if(!$('menu').hidden||!$('adv').hidden)return;const f=it.getAsFile();if(!f)return;e.preventDefault();load(f);$('upMsg').textContent='';$('msg').textContent='Pasted an image as the artwork.';
@@ -4113,7 +4278,7 @@ $('setQ').oninput=()=>{const q=$('setQ').value.trim().toLowerCase();let any=fals
  const leg=document.createElement('div');leg.id='layoutLegacy';leg.style.display='none';
  par.insertBefore(sec,first);par.insertBefore(leg,first);
  {let n=first;const mv=[];while(n){mv.push(n);if(n===last)break;n=n.nextSibling}
-  mv.forEach(x=>{if(x.id==='dfcLbl'||x.id==='dfcBox'||x.id==='fuseBox'||x.id==='meldLbl')$('layoutExtra').append(x);else leg.append(x)});$('layoutExtra').insertBefore($('meldLbl'),$('dfcBox'))}
+  mv.forEach(x=>{if(x.id==='dfcLbl'||x.id==='dfcBox'||x.id==='fuseBox'||x.id==='aftBox'||x.id==='meldLbl')$('layoutExtra').append(x);else leg.append(x)});$('layoutExtra').insertBefore($('meldLbl'),$('dfcBox'))}
  const T=[
   {k:'n',label:'Normal',help:'A standard card. Choose another layout for planeswalkers, sagas, battles and more.'},
   {k:'pw',label:'Planeswalker',cb:'pwOn',lb:'pwLbl',on:()=>pwActive,help:'A planeswalker with loyalty abilities instead of a text box.'},
@@ -4123,12 +4288,14 @@ $('setQ').oninput=()=>{const q=$('setQ').value.trim().toLowerCase();let any=fals
   {k:'battle',label:'Battle',cb:'battleOn',lb:'battleLbl',on:()=>bonly(),help:'A two-sided card with a defence counter. Use the flip button beside the card to edit the back.'},
   {k:'ad',label:'Adventure',cb:'adOn',lb:'adLbl',on:()=>isAd(),help:'A creature with a second spell, the Adventure, shown in the left text box.'},
   {k:'eq',label:'Equipment',cb:'eqOn',lb:'eqLbl',on:()=>eqActive,help:'An artifact that attaches to creatures. Adds an Equip cost line to the text.'},
-  {k:'fuse',label:'Fuse',cb:'fuseOn',lb:'fuseLbl',on:()=>fuse,help:'Two cards drawn side by side with one shared line of fuse text along the bottom.'}
+  {k:'fuse',label:'Fuse',cb:'fuseOn',lb:'fuseLbl',on:()=>fuse&&fuseKind==='fuse',help:'Two cards drawn side by side with one shared line of fuse text along the bottom.'},
+  {k:'aft',label:'Aftermath',cb:'aftOn',lb:'aftLbl',on:()=>fuse&&fuseKind==='aft',help:'Two halves on one card: an upright top half and a lower half turned sideways that is cast from the graveyard.'},
+  {k:'room',label:'Room',cb:'roomOn',lb:'roomLbl',on:()=>fuse&&fuseKind==='room',help:'Two doors side by side on one card. Each door is its own spell.'}
  ];
  const NOL=()=>['Land',TRKN,TKN,PLN].includes(type);
- const reason=t=>(meld&&(t.k==='battle'||t.k==='ad'||t.k==='fuse'))?'not available on a meld card':NOL()?'not available for Land, Token, Tracker or Planechase cards':$('futOn').checked?'not available with the Futureshifted frame':face!=='front'?'switch to the front face first':(t.k==='eq'&&type!=='Artifact')?'needs the Artifact type':(dfc&&!fuse&&t.k!=='ad')?'turn off Double-faced first':'not available with the current settings';
+ const reason=t=>(meld&&(t.k==='battle'||t.k==='ad'||t.k==='fuse'||t.k==='aft'||t.k==='room'))?'not available on a meld card':NOL()?'not available for Land, Token, Tracker or Planechase cards':$('futOn').checked?'not available with the Futureshifted frame':face!=='front'?'switch to the front face first':(t.k==='eq'&&type!=='Artifact')?'needs the Artifact type':(dfc&&!fuse&&t.k!=='ad')?'turn off Double-faced first':'not available with the current settings';
  const act=()=>T.find(t=>t.on&&t.on());
- const avail=(t,a)=>t.k==='n'||(a?(!NOL()&&!$('futOn').checked&&face==='front'&&!(t.k==='eq'&&type!=='Artifact')&&!(dfc&&!fuse&&t.k!=='ad')&&!(meld&&(t.k==='battle'||t.k==='ad'||t.k==='fuse'))):!$(t.lb).hidden);
+ const avail=(t,a)=>t.k==='n'||(a?(!NOL()&&!$('futOn').checked&&face==='front'&&!(t.k==='eq'&&type!=='Artifact')&&!(dfc&&!fuse&&t.k!=='ad')&&!(meld&&(t.k==='battle'||t.k==='ad'||t.k==='fuse'||t.k==='aft'||t.k==='room'))):!$(t.lb).hidden);
  const msg=m=>{$('layoutMsg').textContent=m||''};
  const setCb=(t,v)=>{const c=$(t.cb);c.checked=v;c.dispatchEvent(new Event('change',{bubbles:true}))};
  const offAll=()=>T.forEach(t=>{if(t.cb&&($(t.cb).checked||(t.on&&t.on())))setCb(t,false)});
